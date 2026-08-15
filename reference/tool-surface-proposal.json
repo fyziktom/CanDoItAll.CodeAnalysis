@@ -31,6 +31,11 @@
       "name": "code_analytics_recent_list",
       "applicationOperation": "ListRecentSnapshots",
       "readOnly": true
+    },
+    {
+      "name": "code_analytics_impacted_tests_get",
+      "applicationOperation": "AnalyzeTestImpact",
+      "readOnly": true
     }
   ]
 }

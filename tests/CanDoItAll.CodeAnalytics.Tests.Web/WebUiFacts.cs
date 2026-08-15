@@ -1,12 +1,17 @@
 using System.Net;
 using System.Text.RegularExpressions;
+using CanDoItAll.CodeAnalytics.Abstractions;
 using CanDoItAll.CodeAnalytics.Tests.Support;
 using CanDoItAll.CodeAnalytics.Web;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 namespace CanDoItAll.CodeAnalytics.Tests.Web;
 
-public sealed class WebUiFacts {
+public sealed partial class WebUiFacts {
     private static readonly Regex SnapshotPathPattern = new("href=\"(?<path>/snapshots/[^\"]+)\"", RegexOptions.Compiled | RegexOptions.IgnoreCase);
     private static readonly Regex ContextPathPattern = new("href=\"(?<path>/snapshots/[^\"]+/context\\?[^\"]+)\"", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
@@ -22,7 +27,9 @@ public sealed class WebUiFacts {
         Assert.Contains("Solution or project path", html, StringComparison.Ordinal);
         Assert.Contains("Browse", html, StringComparison.Ordinal);
         Assert.Contains("Project filter", html, StringComparison.Ordinal);
+        Assert.Contains("href=\"/test-impact-lab\"", html, StringComparison.Ordinal);
     }
+
 
     [Fact]
     public async Task Dashboard_route_renders_after_analysis() {
@@ -226,16 +233,35 @@ public sealed class WebUiFacts {
         return match.Groups["path"].Value;
     }
 
+
     private sealed class CodeAnalyticsWebFactory : WebApplicationFactory<Program> {
         private readonly string? _previousDefaultSolutionPath;
         private readonly string? _previousOutputRoot;
+        private readonly ITestImpactAnalysisService? _testImpactAnalysisService;
 
-        public CodeAnalyticsWebFactory(string outputRoot, string defaultSolutionPath) {
+        public CodeAnalyticsWebFactory(
+            string outputRoot,
+            string defaultSolutionPath,
+            ITestImpactAnalysisService? testImpactAnalysisService = null) {
             _previousDefaultSolutionPath = Environment.GetEnvironmentVariable("CODE_ANALYTICS_DEFAULT_SOLUTION_PATH");
             _previousOutputRoot = Environment.GetEnvironmentVariable("CODE_ANALYTICS_OUTPUT_ROOT");
+            _testImpactAnalysisService = testImpactAnalysisService;
 
             Environment.SetEnvironmentVariable("CODE_ANALYTICS_DEFAULT_SOLUTION_PATH", defaultSolutionPath);
             Environment.SetEnvironmentVariable("CODE_ANALYTICS_OUTPUT_ROOT", outputRoot);
+        }
+
+        protected override void ConfigureWebHost(IWebHostBuilder builder) {
+            builder.ConfigureLogging(logging => logging.ClearProviders());
+            builder.ConfigureServices(services => services
+                .AddDataProtection()
+                .UseEphemeralDataProtectionProvider());
+            if (_testImpactAnalysisService is null) {
+                return;
+            }
+
+            builder.ConfigureServices(
+                services => services.AddSingleton(_testImpactAnalysisService));
         }
 
         protected override void Dispose(bool disposing) {

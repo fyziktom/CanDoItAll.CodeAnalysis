@@ -23,6 +23,11 @@
                               Description="Explore focused source context."
                               Icon="account_tree"
                               OverflowBehavior="@SideMenuOverflowBehavior.PreferVisible" />
+                <SideMenuItem Id="test-impact"
+                              Text="Test impact"
+                              Description="Select focused development tests from actual code changes."
+                              Icon="fact_check"
+                              OverflowBehavior="@SideMenuOverflowBehavior.PreferVisible" />
             </MenuItems>
         </SideMenu>
 
@@ -59,6 +64,7 @@
         {
             "analysis" => "/",
             "context" => "/context-lab",
+            "test-impact" => "/test-impact-lab",
             _ => null
         };
 
@@ -77,7 +83,11 @@
 
     private async Task SynchronizeSelectionAsync()
     {
-        var itemId = IsCurrentRoute("/context-lab") ? "context" : "analysis";
+        var itemId = IsCurrentRoute("/test-impact-lab")
+            ? "test-impact"
+            : IsCurrentRoute("/context-lab")
+                ? "context"
+                : "analysis";
         await SideMenus.SelectAsync(MenuId, itemId);
     }
 

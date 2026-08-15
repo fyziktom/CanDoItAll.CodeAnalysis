@@ -11,7 +11,8 @@
 `CanDoItAll.CodeAnalysis` is a .NET 10 code-analysis engine plus a desktop-large
 sandbox. It loads C# solutions with Roslyn/MSBuild, builds deterministic architecture
 snapshots, derives dependency/service/symbol/persistence facts, renders Markdown and
-Mermaid exports, and stores snapshots on disk.
+Mermaid exports, selects impacted tests from actual code changes across one or more test
+workspaces, and stores snapshots on disk.
 
 The canonical solution retains the historical `CodeAnalsis` typo as a documented
 compatibility exception:
@@ -59,6 +60,13 @@ Common workflows:
 - `GetFocusedContextAsync` selects a bounded, prompt-oriented context bundle for a service, type, member, diagnostic, or text query.
 - `GetExportsAsync`, `GetSnapshotAsync`, and `ListRecentSnapshotsAsync` expose stored outputs.
 
+`ITestImpactAnalysisService` is the independent live test-impact contract. Its
+`AnalyzeAsync(TestImpactQuery)` operation resolves changed paths and one-based ranges in
+the supplied test workspaces, then returns workspace health, resolved changes, required
+and conditional selectors, containment opportunities, confidence, fallbacks, and
+promotion triggers. Test impact is intentionally not stored inside architecture
+snapshots. See `reference/test-impact-analysis.md`.
+
 The Web project's `Program.RegisterServices` method is the current composition reference until a reusable DI extension is introduced. See `reference/public-api.md`.
 
 ## Static EF Scope
@@ -79,6 +87,11 @@ Optional environment variables:
 - `CODE_ANALYTICS_OUTPUT_ROOT` sets the snapshot/export output root.
 
 The sandbox is intentionally designed for desktop-large workflows. Small and medium responsive tuning is out of scope for this publishing wave. See `reference/desktop-sandbox.md`.
+
+Open `/test-impact-lab` to analyze an actual diff against tests in the primary solution
+or separate test `.slnx` files. Start with unknown behavior intent; use the
+behavior-preserving implementation intent only after confirming that every change
+resolved to the expected body-only symbol.
 
 The sandbox references `CanDoItAll.Components.BaseLib` `0.1.15` from nuget.org through
 the root `NuGet.config`. It uses the shared theme, viewport layout, side menu, page
@@ -128,6 +141,7 @@ snapshot output, artifacts, or machine-local paths.
 - `docs/repository-standards.md` - shared-standard adoption and compatibility exceptions.
 - `architecture/adrs/` - accepted publishing-prep decisions.
 - `reference/` - package, API, sandbox, EF, performance, and future-driver reference docs.
+- `reference/test-impact-analysis.md` - live impacted-test selection, containment, and fallback contract.
 - `codex/bundles/CanDoItAll.CodeAnalsis.PublishPrepBundle` - execution bundle and proof artifacts for this publishing-prep wave.
 
 ## License And Contributions

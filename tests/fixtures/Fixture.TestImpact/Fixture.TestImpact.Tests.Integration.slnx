@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="tests/Fixture.TestImpact.Tests.Integration/Fixture.TestImpact.Tests.Integration.csproj" />
+  <Project Path="tests/Fixture.TestImpact.Tests.Unit/Fixture.TestImpact.Tests.Unit.csproj" />
+</Solution>

@@ -31,7 +31,29 @@ Optional environment variables:
 | `/snapshots/{id}/symbols` | Symbol search, details, members, implementations, and references. |
 | `/snapshots/{id}/context` | Focused context for a selected service/type/member. |
 | `/context-lab` | Free-form focused-context query lab. |
+| `/test-impact-lab` | Live impacted-test selection from changed paths across primary or separate test workspaces. |
 | `/snapshots/{id}/exports` | Markdown, Mermaid, and JSON exports. |
+
+## Test Impact Lab
+
+The test-impact lab is independent from snapshot tabs. Enter:
+
+- the repository root;
+- a primary solution/project when tests are included there, or one test `.sln`, `.slnx`,
+  or `.csproj` per line when suites are separated;
+- only actual changed source paths, optionally followed by `|` and one-based inclusive
+  ranges such as `src/Orders/OrderCalculator.cs|42-67,91-94`;
+- the observable behavior intent.
+
+Run the first analysis with unknown intent. Confirm workspace health and resolved change
+shape before rerunning an implementation-only optimization with
+`BehaviorPreservingImplementation`. Required selectors are immediate proof. Conditional
+selectors remain deferred only until a listed promotion trigger occurs. Every executed
+selector still needs non-zero discovery evidence.
+
+The routed page prerenders its form and loading state, then starts the live Roslyn query
+once after the interactive server circuit is ready. This avoids loading every workspace
+twice during prerender and hydration.
 
 ## Publishing Scope
 

@@ -51,7 +51,7 @@ public sealed class MsBuildWorkspaceLoader {
         workspace.RegisterWorkspaceFailedHandler(
             eventArgs => {
                 var severity = eventArgs.Diagnostic.Kind == WorkspaceDiagnosticKind.Failure
-                    ? AnalysisDiagnosticSeverity.Warning
+                    ? AnalysisDiagnosticSeverity.Error
                     : AnalysisDiagnosticSeverity.Info;
 
                 workspaceDiagnostics.Add(

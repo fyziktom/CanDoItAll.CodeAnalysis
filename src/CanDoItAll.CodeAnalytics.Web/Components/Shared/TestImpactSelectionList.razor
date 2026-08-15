@@ -1,0 +1,71 @@
+<div class="recent-list">
+    @foreach (var selection in Selections)
+    {
+        <div class="recent-card">
+            <Stack Orientation="@Orientation.Horizontal"
+                   AlignItems="@AlignItems.Center"
+                   Wrap="@FlexWrap.Wrap"
+                   GapScale="@LayoutGap.Small">
+                <strong>@selection.SuiteName / @selection.ProjectName</strong>
+                <span class="severity-pill @(Conditional ? "severity-warning" : "severity-completed")">
+                    @(Conditional ? "Conditional" : "Required")
+                </span>
+                <span class="severity-pill severity-info">@selection.ScopeKind</span>
+            </Stack>
+
+            @if (selection.ScopeKind == TestSelectionScopeKind.AllSuppliedSuites)
+            {
+                <span class="path-text">Run every supplied workspace listed in workspace health.</span>
+            }
+            else
+            {
+                <span class="path-text">@selection.ProjectPath</span>
+            }
+            <span>
+                @selection.ImpactedSourceTestCount impacted source test(s); selector runs @selection.SelectedSourceTestCount source test(s)
+                @if (selection.AdditionalSourceTestCount > 0)
+                {
+                    <text> / @selection.AdditionalSourceTestCount additional test(s) included by selector scope</text>
+                }
+            </span>
+
+            @if (selection.Selectors.Count > 0)
+            {
+                <div class="code-block-list">
+                    @foreach (var selector in selection.Selectors)
+                    {
+                        <code class="code-snippet">@selector</code>
+                    }
+                </div>
+            }
+
+            @if (selection.RepresentativeReasons.Count > 0)
+            {
+                <details class="file-accordion">
+                    <summary class="file-summary">
+                        <strong>Representative relationship paths</strong>
+                        <span>@selection.RepresentativeReasons.Count bounded path(s)</span>
+                    </summary>
+                    <div class="code-block-list">
+                        @foreach (var reason in selection.RepresentativeReasons)
+                        {
+                            <div class="code-block">
+                                <strong>@reason.ChangedSymbol</strong>
+                                <span>@reason.TestFullyQualifiedName</span>
+                                <span>@reason.Steps.Count relationship step(s)</span>
+                            </div>
+                        }
+                    </div>
+                </details>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<TestSelectionGroup> Selections { get; set; } = [];
+
+    [Parameter]
+    public bool Conditional { get; set; }
+}

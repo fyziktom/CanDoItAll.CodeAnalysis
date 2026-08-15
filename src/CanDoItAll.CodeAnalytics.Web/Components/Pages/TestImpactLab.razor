@@ -1,0 +1,314 @@
+@page "/test-impact-lab"
+
+<PageTitle>Test Impact Lab</PageTitle>
+
+<PageScaffold MaxWidthClass="max-w-full">
+    <Header>
+        <PageHeader Eyebrow="Development proof"
+                    Title="Test Impact Lab"
+                    Description="Resolve actual code changes to the smallest defensible test selection across product and separate test workspaces."
+                    Compact="true">
+            <Actions>
+                <Button Text="Back to analysis"
+                        Href="/"
+                        ButtonStyle="@ButtonStyle.Secondary"
+                        Variant="@Variant.Outlined" />
+            </Actions>
+        </PageHeader>
+    </Header>
+
+    <ChildContent>
+        <Grid ColumnTemplateXl="minmax(22rem, 0.85fr) minmax(0, 1.15fr)"
+              Gap="@LayoutGap.Large">
+            <SectionCard Title="Impact request"
+                         Description="Seed only files that changed. Files inspected for context do not belong in this request.">
+                <form class="analysis-form" method="get">
+                    <FormField Text="Repository root">
+                        <input type="text"
+                               name="repositoryRoot"
+                               value="@GetRepositoryRoot()"
+                               placeholder="C:\repositories\Product" />
+                        <small class="field-help">Changed paths may be absolute or relative to this root.</small>
+                    </FormField>
+
+                    <FormField Text="Primary solution or project">
+                        <div class="path-picker">
+                            <input id="testImpactPrimaryWorkspace"
+                                   type="text"
+                                   name="primaryWorkspace"
+                                   value="@GetPrimaryWorkspace()"
+                                   placeholder="Product.slnx" />
+                            <Button Text="Browse"
+                                    Type="button"
+                                    ButtonStyle="@ButtonStyle.Secondary"
+                                    Variant="@Variant.Outlined"
+                                    class="path-picker-action"
+                                    data-workspace-picker
+                                    data-target-id="testImpactPrimaryWorkspace"
+                                    data-status-id="testImpactPickerStatus" />
+                        </div>
+                        <output class="picker-status" id="testImpactPickerStatus" aria-live="polite"></output>
+                    </FormField>
+
+                    <FormField Text="Test solutions or projects">
+                        <textarea name="testWorkspaces"
+                                  rows="5"
+                                  placeholder="tests/Solutions/Product.Tests.Unit.slnx&#10;tests/Solutions/Product.Tests.Integration.slnx">@TestWorkspaces</textarea>
+                        <small class="field-help">
+                            Enter one <code>.sln</code>, <code>.slnx</code>, or <code>.csproj</code> per line. When supplied, these test workspaces are analyzed instead of the primary workspace.
+                        </small>
+                    </FormField>
+
+                    <FormField Text="Changed source paths and ranges">
+                        <textarea name="changedPaths"
+                                  rows="7"
+                                  placeholder="src/Orders/OrderCalculator.cs|42-67&#10;src/Orders/OrderPolicy.cs|18">@ChangedPaths</textarea>
+                        <small class="field-help">
+                            Enter one actual changed path per line. Append a one-based line or inclusive range after <code>|</code>. Omit the range only when the whole file changed.
+                        </small>
+                    </FormField>
+
+                    <FormField Text="Change intent">
+                        <select name="intent">
+                            <option value="Unknown" selected="@(GetIntent() == ChangeBehaviorIntent.Unknown)">Unknown or behavior may change</option>
+                            <option value="BehaviorPreservingImplementation" selected="@(GetIntent() == ChangeBehaviorIntent.BehaviorPreservingImplementation)">Implementation-only; observable behavior preserved</option>
+                            <option value="BehaviorChange" selected="@(GetIntent() == ChangeBehaviorIntent.BehaviorChange)">Observable behavior intentionally changed</option>
+                            <option value="ContractOrShapeChange" selected="@(GetIntent() == ChangeBehaviorIntent.ContractOrShapeChange)">Public contract or type shape changed</option>
+                        </select>
+                        <small class="field-help">
+                            Behavior-preserving is a caller assertion. The analyzer still verifies whether the changed ranges stay inside implementation bodies.
+                        </small>
+                    </FormField>
+
+                    <Stack Orientation="@Orientation.Horizontal"
+                           AlignItems="@AlignItems.Center"
+                           Wrap="@FlexWrap.Wrap"
+                           GapScale="@LayoutGap.Small">
+                        <Button Text="Analyze test impact" Type="submit" Icon="fact_check" />
+                        <span class="form-note">The first run should stay conservative. Re-run with behavior-preserving intent only after reviewing resolved changes.</span>
+                    </Stack>
+                </form>
+            </SectionCard>
+
+            <Stack GapScale="@LayoutGap.Large">
+                @if (!string.IsNullOrWhiteSpace(_errorMessage))
+                {
+                    <SectionCard Title="Analysis failed"
+                                 Description="The request could not be converted into a test-impact query.">
+                        <p class="message-banner error-banner">@_errorMessage</p>
+                    </SectionCard>
+                }
+                else if (!HasRequest())
+                {
+                    <SectionCard Title="Analysis result"
+                                 Description="Workspace health, resolved changes, and executable test selections appear here.">
+                        <EmptyState Eyebrow="Test impact"
+                                    Title="No impact request yet"
+                                    Description="Provide the real diff paths and every runnable test workspace, then run a conservative analysis." />
+                    </SectionCard>
+                }
+                else if (_isAnalyzing)
+                {
+                    <SectionCard Title="Analyzing impacted tests"
+                                 Description="The Roslyn workspaces are loading after the page becomes interactive.">
+                        <EmptyState Eyebrow="Live analysis"
+                                    Title="Resolving changes and test relationships"
+                                    Description="This request runs once. Workspace health and executable selectors will replace this state when analysis completes." />
+                    </SectionCard>
+                }
+                else if (_response is not null)
+                {
+                    <SectionCard Title="Decision"
+                                 Description="Use completion and confidence before trusting a narrow test selection.">
+                        <div class="summary-grid">
+                            <div class="stat-card">
+                                <span class="stat-label">Analysis</span>
+                                <strong class="stat-value-sm">@(_response.IsComplete ? "Complete" : "Incomplete")</strong>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-label">Confidence</span>
+                                <strong class="stat-value-sm">@_response.Confidence</strong>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-label">Required groups</span>
+                                <strong class="stat-value-sm">@_response.RequiredSelections.Count</strong>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-label">Conditional groups</span>
+                                <strong class="stat-value-sm">@_response.ConditionalSelections.Count</strong>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-label">Fallback</span>
+                                <strong class="stat-value-sm">@_response.FallbackKind</strong>
+                            </div>
+                        </div>
+
+                        @if (!_response.IsComplete)
+                        {
+                            <p class="message-banner warning-banner">
+                                This selection is incomplete. Use the fallback scope and resolve every workspace, change-shape, and traversal diagnostic before narrowing proof.
+                            </p>
+                        }
+
+                        @if (!string.IsNullOrWhiteSpace(_response.FallbackReason))
+                        {
+                            <p class="message-banner warning-banner"><strong>Fallback reason:</strong> @_response.FallbackReason</p>
+                        }
+                    </SectionCard>
+
+                    <SectionCard Title="Workspace health"
+                                 Description="Negative evidence is trustworthy only when every supplied test workspace loaded and discovered source tests.">
+                        <div class="recent-list">
+                            @foreach (var workspace in _response.WorkspaceHealth)
+                            {
+                                <div class="recent-card">
+                                    <Stack Orientation="@Orientation.Horizontal"
+                                           AlignItems="@AlignItems.Center"
+                                           Wrap="@FlexWrap.Wrap"
+                                           GapScale="@LayoutGap.Small">
+                                        <strong>@workspace.SuiteName</strong>
+                                        <span class="severity-pill @(workspace.IsHealthy ? "severity-completed" : "severity-error")">
+                                            @(workspace.IsHealthy ? "Healthy" : "Unhealthy")
+                                        </span>
+                                    </Stack>
+                                    <span class="path-text">@workspace.WorkspacePath</span>
+                                    <span>@workspace.ProjectCount project(s) / @workspace.SourceTestCount source test(s)</span>
+                                    @foreach (var diagnostic in workspace.Diagnostics)
+                                    {
+                                        <span>@diagnostic</span>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    </SectionCard>
+
+                    <SectionCard Title="Resolved changes"
+                                 Description="Confirm that each actual diff range resolved to the intended symbol and change shape.">
+                        <div class="recent-list">
+                            @foreach (var change in _response.ResolvedChanges)
+                            {
+                                <div class="recent-card">
+                                    <Stack Orientation="@Orientation.Horizontal"
+                                           AlignItems="@AlignItems.Center"
+                                           Wrap="@FlexWrap.Wrap"
+                                           GapScale="@LayoutGap.Small">
+                                        <strong>@(change.SymbolDisplayName ?? change.SourcePath)</strong>
+                                        <span class="severity-pill @(change.IsResolved ? "severity-completed" : "severity-error")">
+                                            @(change.IsResolved ? "Resolved" : "Unresolved")
+                                        </span>
+                                        <span class="severity-pill severity-info">@change.ChangeShape</span>
+                                        @if (change.IsPublicApi)
+                                        {
+                                            <span class="severity-pill severity-warning">Public API</span>
+                                        }
+                                    </Stack>
+                                    <span class="path-text">@change.SourcePath</span>
+                                    <span>
+                                        Lines: @(change.LineRanges.Count == 0
+                                            ? "whole file"
+                                            : string.Join(", ", change.LineRanges.Select(static range => range.StartLine == range.EndLine
+                                                ? range.StartLine.ToString()
+                                                : $"{range.StartLine}-{range.EndLine}")))
+                                    </span>
+                                    <span>Intent: @change.BehaviorIntent</span>
+                                    @if (!string.IsNullOrWhiteSpace(change.ResolutionMessage))
+                                    {
+                                        <span>@change.ResolutionMessage</span>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    </SectionCard>
+
+                    <SectionCard Title="Required test selections"
+                                 Description="Run these first and verify that discovery matches a non-zero selection.">
+                        @if (_response.RequiredSelections.Count == 0)
+                        {
+                            <p class="message-banner warning-banner">No narrow required selection was produced. Follow the fallback decision above.</p>
+                        }
+                        else
+                        {
+                            <TestImpactSelectionList Selections="@_response.RequiredSelections" />
+                        }
+                    </SectionCard>
+
+                    <SectionCard Title="Conditional test selections"
+                                 Description="These tests stay deferred only while their containment assumptions remain true.">
+                        @if (_response.ConditionalSelections.Count == 0)
+                        {
+                            <p class="field-help">No tests were deferred behind a verified implementation boundary.</p>
+                        }
+                        else
+                        {
+                            <TestImpactSelectionList Selections="@_response.ConditionalSelections" Conditional="true" />
+                        }
+                    </SectionCard>
+
+                    <SectionCard Title="Containment and promotion triggers"
+                                 Description="A high fan-out is a review signal, not permission to discard consumer tests.">
+                        @if (_response.ContainmentOpportunities.Count == 0)
+                        {
+                            <p class="field-help">No helper-owned containment boundary was identified.</p>
+                        }
+                        else
+                        {
+                            <div class="recent-list">
+                                @foreach (var opportunity in _response.ContainmentOpportunities)
+                                {
+                                    <div class="recent-card">
+                                        <Stack Orientation="@Orientation.Horizontal"
+                                               AlignItems="@AlignItems.Center"
+                                               Wrap="@FlexWrap.Wrap"
+                                               GapScale="@LayoutGap.Small">
+                                            <strong>@opportunity.ChangedSymbol</strong>
+                                            <span class="severity-pill @(opportunity.Applied ? "severity-completed" : "severity-warning")">
+                                                @(opportunity.Applied ? "Applied" : "Not applied")
+                                            </span>
+                                        </Stack>
+                                        <span>@opportunity.DirectTestCount direct / @opportunity.IndirectTestCount indirect test(s)</span>
+                                        <span>@opportunity.Explanation</span>
+                                        @if (opportunity.PromotionTriggers.Count > 0)
+                                        {
+                                            <strong>Promote conditional tests when:</strong>
+                                            <ul class="detail-list">
+                                                @foreach (var trigger in opportunity.PromotionTriggers)
+                                                {
+                                                    <li>@trigger</li>
+                                                }
+                                            </ul>
+                                        }
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </SectionCard>
+
+                    @if (_response.Diagnostics.Count > 0)
+                    {
+                        <SectionCard Title="Diagnostics"
+                                     Description="Resolve these before treating excluded or conditional tests as safe.">
+                            <div class="diagnostic-list">
+                                @foreach (var diagnostic in _response.Diagnostics)
+                                {
+                                    <div class="diagnostic-item">
+                                        <strong>@diagnostic.Code</strong>
+                                        <p>@diagnostic.Message</p>
+                                    </div>
+                                }
+                            </div>
+                        </SectionCard>
+                    }
+                }
+
+                <SectionCard Title="How to interpret the result"
+                             Description="Narrow proof stays conditional on the change remaining inside the analyzed boundary.">
+                    <Stack GapScale="@LayoutGap.Small">
+                        <p class="field-help"><strong>Required</strong> selections are the immediate development proof and must report non-zero discovery.</p>
+                        <p class="field-help"><strong>Conditional</strong> selections may remain deferred only while behavior and public contracts stay preserved.</p>
+                        <p class="field-help"><strong>Promotion triggers</strong> move conditional tests into the required set when contracts, DI, serialization, reflection, or workspace health become uncertain.</p>
+                    </Stack>
+                </SectionCard>
+            </Stack>
+        </Grid>
+    </ChildContent>
+</PageScaffold>

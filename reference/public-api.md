@@ -1,6 +1,9 @@
 # Public API Reference
 
-The primary engine contract is `ICodeAnalyticsApplicationService` from `CanDoItAll.CodeAnalytics.Abstractions`.
+The snapshot/query engine contract is `ICodeAnalyticsApplicationService` from
+`CanDoItAll.CodeAnalytics.Abstractions`. Live impacted-test selection is intentionally
+separate under `ITestImpactAnalysisService` because it spans current source and multiple
+test workspaces instead of a stored architecture snapshot.
 
 ## Main Workflows
 
@@ -13,6 +16,7 @@ The primary engine contract is `ICodeAnalyticsApplicationService` from `CanDoItA
 | Type and symbol exploration | `GetTypesAsync`, `SearchSymbolsAsync`, `GetSymbolDefinitionAsync`, `GetSymbolMembersAsync`, `GetSymbolImplementationsAsync`, `GetSymbolReferencesAsync` |
 | Focused context for prompts/troubleshooting | `GetFocusedContextAsync` |
 | Stored outputs | `GetExportsAsync`, `GetSnapshotAsync` |
+| Live impacted-test selection | `ITestImpactAnalysisService.AnalyzeAsync(TestImpactQuery)` |
 
 ## Composition
 
@@ -32,6 +36,17 @@ Required building blocks include:
 - `SnapshotJsonSerializer`
 - `FileSnapshotRepository`
 - `CodeAnalyticsApplicationService`
+- `TestImpactSemanticGraphBuilder`
+- `ChangedCodeResolver`
+- `ReverseImpactGraphBuilder`
+- `ImpactedTestSelector`
+- `TestImpactAnalysisService`
+
+`TestImpactQuery` accepts the repository root, one or more primary/test workspace paths,
+and actual changed source paths with optional one-based inclusive line ranges. The
+response keeps required and conditional selections separate and reports completeness,
+confidence, workspace health, resolved symbols, containment opportunities, fallback
+scope, and diagnostics. See `test-impact-analysis.md`.
 
 ## Versioning Posture
 
