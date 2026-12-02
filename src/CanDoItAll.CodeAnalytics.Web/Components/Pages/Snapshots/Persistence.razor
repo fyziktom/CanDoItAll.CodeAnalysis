@@ -11,13 +11,13 @@
 }
 else
 {
-    <div class="page-shell">
+    <Stack GapScale="@LayoutGap.Large">
         <SectionCard>
             <h1>Persistence</h1>
             <SnapshotTabs SnapshotId="@SnapshotId" ActiveTab="persistence" />
             <form method="get" class="search-form">
-                <input type="text" name="search" value="@Search" placeholder="Filter entities" />
-                <button type="submit">Filter</button>
+                <input class="form-input ui-input ui-input--outlined" type="text" name="search" value="@Search" placeholder="Filter entities" />
+                <Button Type="submit" Text="Filter" />
             </form>
         </SectionCard>
 
@@ -29,24 +29,24 @@ else
             }
             else
             {
-                <div class="type-browser-grid">
+                <Stack>
                     @foreach (var dbContext in _response.DbContexts)
                     {
-                        <article class="type-browser-card">
-                            <div class="type-browser-header">
+                        <Card>
+                            <Stack Orientation="@Orientation.Horizontal" JustifyContent="@JustifyContent.SpaceBetween">
                                 <h3>@dbContext.DisplayName</h3>
-                                <span class="severity-pill severity-info">@dbContext.EntityTypeIds.Count entities</span>
-                            </div>
+                                <Badge Tone="@BadgeTone.Info">@dbContext.EntityTypeIds.Count entities</Badge>
+                            </Stack>
                             <p class="field-help">@dbContext.Source.Path:@dbContext.Source.Line</p>
-                            <div class="metadata-row">
+                            <Stack Orientation="@Orientation.Horizontal" Wrap="@FlexWrap.Wrap" GapScale="@LayoutGap.Small">
                                 @foreach (var entityName in GetEntityNames(dbContext.EntityTypeIds))
                                 {
                                     <span>@entityName</span>
                                 }
-                            </div>
-                        </article>
+                            </Stack>
+                        </Card>
                     }
-                </div>
+                </Stack>
             }
         </SectionCard>
 
@@ -58,23 +58,23 @@ else
             }
             else
             {
-                <div class="type-browser-grid">
+                <Stack>
                     @foreach (var entity in _response.Entities)
                     {
-                        <article class="type-browser-card">
-                            <div class="type-browser-header">
+                        <Card>
+                            <Stack Orientation="@Orientation.Horizontal" JustifyContent="@JustifyContent.SpaceBetween">
                                 <h3>@entity.DisplayName</h3>
-                                <span class="severity-pill severity-info">entity</span>
-                            </div>
-                            <div class="metadata-row">
+                                <Badge Tone="@BadgeTone.Info">entity</Badge>
+                            </Stack>
+                            <Stack Orientation="@Orientation.Horizontal" Wrap="@FlexWrap.Wrap" GapScale="@LayoutGap.Small">
                                 <span><strong>Table</strong> @GetStoreObjectName(entity)</span>
                                 <span><strong>Keys</strong> @FormatKeys(entity)</span>
                                 <span><strong>Relations</strong> @entity.RelationshipTargets.Count</span>
                                 <span><strong>Source</strong> @entity.Source.Path</span>
-                            </div>
-                        </article>
+                            </Stack>
+                        </Card>
                     }
-                </div>
+                </Stack>
             }
         </SectionCard>
 
@@ -94,7 +94,7 @@ else
                 </ul>
             }
         </SectionCard>
-    </div>
+    </Stack>
 }
 
 @code {

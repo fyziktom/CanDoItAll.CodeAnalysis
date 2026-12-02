@@ -24,7 +24,7 @@ public sealed class SolutionStructureFacts {
             ["CanDoItAll.CodeAnalytics.Facts"] = ["CanDoItAll.CodeAnalytics.Domain", "CanDoItAll.CodeAnalytics.Workspace"],
             ["CanDoItAll.CodeAnalytics.Rendering"] = ["CanDoItAll.CodeAnalytics.Domain"],
             ["CanDoItAll.CodeAnalytics.Storage"] = ["CanDoItAll.CodeAnalytics.Domain"],
-            ["CanDoItAll.CodeAnalytics.Web"] = ["CanDoItAll.CodeAnalytics.Application"],
+            ["CanDoItAll.CodeAnalytics.Web"] = ["CanDoItAll.CodeAnalytics.Application", "CanDoItAll.Components.BaseLib"],
             ["CanDoItAll.CodeAnalytics.Workspace"] = ["CanDoItAll.CodeAnalytics.Domain"]
         };
 

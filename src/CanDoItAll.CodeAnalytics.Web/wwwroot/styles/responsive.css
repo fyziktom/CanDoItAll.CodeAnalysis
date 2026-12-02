@@ -1,8 +1,0 @@
-@media (max-width: 700px) {
-    .path-picker,
-    .progress-meta,
-    .type-browser-header {
-        flex-direction: column;
-        align-items: stretch;
-    }
-}

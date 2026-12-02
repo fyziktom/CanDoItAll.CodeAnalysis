@@ -6,22 +6,13 @@
             <p>Helper callers are grouped by project or module so breadth stays visible without dragging every consumer into the excerpt set.</p>
         </div>
 
-        <div class="summary-grid">
-            <div class="stat-card">
-                <span class="stat-label">Total callers</span>
-                <span class="stat-value-sm">@UsageSummary.TotalCallerCount</span>
-            </div>
-            <div class="stat-card">
-                <span class="stat-label">Clusters</span>
-                <span class="stat-value-sm">@UsageSummary.Clusters.Count / @UsageSummary.TotalClusterCount</span>
-            </div>
-            <div class="stat-card">
-                <span class="stat-label">Omitted callers</span>
-                <span class="stat-value-sm">@UsageSummary.OmittedCallerCount</span>
-            </div>
-        </div>
+        <Grid Columns="1" ColumnsMd="2" ColumnsLg="3" Gap="@LayoutGap.Small">
+            <SummaryTile Label="Total callers" Value="@UsageSummary.TotalCallerCount.ToString()" Compact="true" />
+            <SummaryTile Label="Clusters" Value="@($"{UsageSummary.Clusters.Count} / {UsageSummary.TotalClusterCount}")" Compact="true" />
+            <SummaryTile Label="Omitted callers" Value="@UsageSummary.OmittedCallerCount.ToString()" Compact="true" />
+        </Grid>
 
-        <div class="accordion-list">
+        <Stack>
             @foreach (var cluster in UsageSummary.Clusters)
             {
                 <details class="file-accordion">
@@ -47,7 +38,7 @@
                     </ul>
                 </details>
             }
-        </div>
+        </Stack>
     </SectionCard>
 }
 

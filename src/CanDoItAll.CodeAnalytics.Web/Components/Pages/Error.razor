@@ -10,16 +10,16 @@
         <p>The request failed outside the normal analysis flow. Check the operation page and application logs for the full context.</p>
     </div>
 
-    <div class="diagnostic-list">
-        <article class="diagnostic-item">
-            <div class="progress-meta">
-                <span class="severity-pill severity-error">Error</span>
+    <Stack>
+        <Card>
+            <Stack Orientation="@Orientation.Horizontal" AlignItems="@AlignItems.Center" Wrap="@FlexWrap.Wrap" GapScale="@LayoutGap.Small">
+                <StatusBadge Tone="danger" Text="Error" />
                 <strong>Request</strong>
                 <span>@RequestId</span>
-            </div>
+            </Stack>
             <p>@ErrorMessage</p>
-        </article>
-    </div>
+        </Card>
+    </Stack>
 
     @if (ShowRequestPath)
     {

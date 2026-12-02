@@ -11,7 +11,7 @@ repository owns the implementation and the compatibility exceptions below.
 - NuGet restore sources are deterministic through the root `NuGet.config`.
 - Packable projects embed the repository `LICENSE` and use distinct project and source
   repository URLs.
-- The desktop sandbox consumes `CanDoItAll.Components.BaseLib` from nuget.org.
+- Only the non-packable desktop sandbox uses BaseLib from the pinned Components submodule.
 
 ## Compatibility Exceptions
 

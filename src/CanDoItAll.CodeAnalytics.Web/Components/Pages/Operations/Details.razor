@@ -11,31 +11,19 @@
 }
 else
 {
-    <div class="page-shell">
+    <Stack GapScale="@LayoutGap.Large">
         <SectionCard>
             <div class="panel-heading">
                 <h1>Analysis operation</h1>
                 <p>Progress and diagnostics stay visible even when the run finishes with partial errors.</p>
             </div>
 
-            <div class="summary-grid">
-                <div class="stat-card">
-                    <span class="stat-label">Status</span>
-                    <span class="@GetStatusBadgeClass(_operation.Status)">@GetStatusLabel(_operation.Status)</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-label">Workspace</span>
-                    <strong class="path-text">@_operation.WorkspacePath</strong>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-label">Started</span>
-                    <span class="stat-value-sm">@FormatTimestamp(_operation.StartedUtc ?? _operation.CreatedUtc)</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-label">Finished</span>
-                    <span class="stat-value-sm">@FormatTimestamp(_operation.CompletedUtc)</span>
-                </div>
-            </div>
+            <Grid Columns="1" ColumnsMd="2" ColumnsLg="3" Gap="@LayoutGap.Small">
+                <SummaryTile Label="Status" Value="@GetStatusLabel(_operation.Status)" Tone="@GetStatusTone(_operation.Status)" Compact="true" />
+                <SummaryTile Label="Workspace" Value="@_operation.WorkspacePath" Compact="true" />
+                <SummaryTile Label="Started" Value="@FormatTimestamp(_operation.StartedUtc ?? _operation.CreatedUtc)" Compact="true" />
+                <SummaryTile Label="Finished" Value="@FormatTimestamp(_operation.CompletedUtc)" Compact="true" />
+            </Grid>
 
             @if (_operation.ScopeProjectNames.Count > 0)
             {
@@ -44,24 +32,24 @@ else
 
             @if (_operation.Status is AnalysisOperationStatus.Running or AnalysisOperationStatus.Pending)
             {
-                <p class="message-banner info-banner">This page refreshes automatically while the analysis is still running.</p>
+                <Alert AlertStyle="@AlertStyle.Info">This page refreshes automatically while the analysis is still running.</Alert>
                 <script>window.setTimeout(function () { window.location.reload(); }, 1500);</script>
             }
             else if (!string.IsNullOrWhiteSpace(_operation.SnapshotId))
             {
-                <p class="message-banner success-banner">
+                <Alert AlertStyle="@AlertStyle.Success">
                     Snapshot ready:
                     <a href="@($"/snapshots/{_operation.SnapshotId}")">@_operation.SnapshotId</a>
                     @if (_operation.FromCache)
                     {
                         <span>from cache</span>
                     }
-                </p>
+                </Alert>
             }
 
             @if (!string.IsNullOrWhiteSpace(_operation.ErrorMessage))
             {
-                <p class="message-banner error-banner">@_operation.ErrorMessage</p>
+                <Alert AlertStyle="@AlertStyle.Danger">@_operation.ErrorMessage</Alert>
             }
         </SectionCard>
 
@@ -77,19 +65,19 @@ else
             }
             else
             {
-                <div class="progress-list">
+                <Stack>
                     @foreach (var item in _operation.ProgressEvents)
                     {
-                        <article class="progress-item">
-                            <div class="progress-meta">
-                                <span class="@GetProgressStateClass(item.State)">@item.State</span>
+                        <Card>
+                            <Stack Orientation="@Orientation.Horizontal" AlignItems="@AlignItems.Center" Wrap="@FlexWrap.Wrap" GapScale="@LayoutGap.Small">
+                                <StatusBadge Tone="@GetProgressTone(item.State)" Text="@item.State.ToString()" />
                                 <strong>@item.Stage</strong>
                                 <span>@item.OccurredUtc.ToLocalTime().ToString("HH:mm:ss")</span>
-                            </div>
+                            </Stack>
                             <p>@item.Message</p>
-                        </article>
+                        </Card>
                     }
-                </div>
+                </Stack>
             }
         </SectionCard>
 
@@ -105,25 +93,25 @@ else
             }
             else
             {
-                <div class="diagnostic-list">
+                <Stack>
                     @foreach (var diagnostic in _operation.Diagnostics)
                     {
-                        <article class="diagnostic-item">
-                            <div class="progress-meta">
-                                <span class="@GetDiagnosticSeverityClass(diagnostic.Severity)">@diagnostic.Severity</span>
+                        <Card>
+                            <Stack Orientation="@Orientation.Horizontal" AlignItems="@AlignItems.Center" Wrap="@FlexWrap.Wrap" GapScale="@LayoutGap.Small">
+                                <StatusBadge Tone="@GetDiagnosticTone(diagnostic.Severity)" Text="@diagnostic.Severity.ToString()" />
                                 <strong>@diagnostic.Code</strong>
                                 @if (diagnostic.Source is not null)
                                 {
                                     <span>@diagnostic.Source.Path</span>
                                 }
-                            </div>
+                            </Stack>
                             <p>@diagnostic.Message</p>
-                        </article>
+                        </Card>
                     }
-                </div>
+                </Stack>
             }
         </SectionCard>
-    </div>
+    </Stack>
 }
 
 @code {
@@ -157,18 +145,22 @@ else
         };
     }
 
-    private static string GetStatusBadgeClass(AnalysisOperationStatus status)
-    {
-        return $"status-badge status-{status.ToString().ToLowerInvariant()}";
-    }
+    private static string GetStatusTone(AnalysisOperationStatus status) => status switch {
+        AnalysisOperationStatus.Succeeded => "success",
+        AnalysisOperationStatus.CompletedWithErrors => "warning",
+        AnalysisOperationStatus.Failed => "danger",
+        _ => "info",
+    };
 
-    private static string GetProgressStateClass(AnalysisProgressState state)
-    {
-        return $"severity-pill severity-{state.ToString().ToLowerInvariant()}";
-    }
+    private static string GetProgressTone(AnalysisProgressState state) => state switch {
+        AnalysisProgressState.Completed => "success",
+        AnalysisProgressState.Failed => "danger",
+        _ => "info",
+    };
 
-    private static string GetDiagnosticSeverityClass(AnalysisDiagnosticSeverity severity)
-    {
-        return $"severity-pill severity-{severity.ToString().ToLowerInvariant()}";
-    }
+    private static string GetDiagnosticTone(AnalysisDiagnosticSeverity severity) => severity switch {
+        AnalysisDiagnosticSeverity.Warning => "warning",
+        AnalysisDiagnosticSeverity.Error => "danger",
+        _ => "info",
+    };
 }

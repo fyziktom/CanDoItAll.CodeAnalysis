@@ -11,20 +11,20 @@
 }
 else
 {
-    <div class="page-shell">
+    <Stack GapScale="@LayoutGap.Large">
         <SectionCard>
             <h1>Types</h1>
             <SnapshotTabs SnapshotId="@SnapshotId" ActiveTab="types" />
             <form method="get" class="search-form type-search-form">
-                <input type="text" name="search" value="@Search" placeholder="Filter types, namespaces, or summaries" />
-                <select name="project">
+                <input class="form-input ui-input ui-input--outlined" type="text" name="search" value="@Search" placeholder="Filter types, namespaces, or summaries" />
+                <select class="form-select ui-select ui-select--outlined" name="project">
                     <option value="">All projects</option>
                     @foreach (var projectName in _response.AvailableProjects)
                     {
                         <option value="@projectName" selected="@IsSelectedProject(projectName)">@projectName</option>
                     }
                 </select>
-                <input type="text" name="memberSearch" value="@MemberSearch" placeholder="Optional function/member search" />
+                <input class="form-input ui-input ui-input--outlined" type="text" name="memberSearch" value="@MemberSearch" placeholder="Optional function/member search" />
                 <label class="search-toggle">
                     <input type="checkbox" name="includeMembers" value="true" checked="@IncludeMembers" />
                     <span>Show members</span>
@@ -33,7 +33,7 @@ else
                     <input type="checkbox" name="methodsOnly" value="true" checked="@MethodsOnly" />
                     <span>Methods only</span>
                 </label>
-                <button type="submit">Filter</button>
+                <Button Type="submit" Text="Filter" />
             </form>
         </SectionCard>
 
@@ -49,29 +49,29 @@ else
             }
             else
             {
-                <div class="type-browser-grid">
+                <Stack>
                     @foreach (var item in _response.Types)
                     {
-                        <article class="type-browser-card">
-                            <div class="type-browser-header">
+                        <Card>
+                            <Stack Orientation="@Orientation.Horizontal" JustifyContent="@JustifyContent.SpaceBetween">
                                 <div>
                                     <h3>@GetShortTypeName(item.Type.DisplayName)</h3>
                                     <p class="path-text">@item.Type.DisplayName</p>
                                 </div>
-                                <span class="severity-pill severity-info">@item.Type.Kind</span>
-                            </div>
+                                <Badge Tone="@BadgeTone.Info">@item.Type.Kind</Badge>
+                            </Stack>
 
-                            <div class="metadata-row">
+                            <Stack Orientation="@Orientation.Horizontal" Wrap="@FlexWrap.Wrap" GapScale="@LayoutGap.Small">
                                 <span><strong>Project</strong> @item.ProjectName</span>
                                 <span><strong>Module</strong> @item.ModuleName</span>
                                 <span><strong>Namespace</strong> @item.NamespaceName</span>
                                 <span><strong>Source</strong> @item.Type.Source.Path</span>
-                            </div>
+                            </Stack>
 
-                            <div class="action-links">
+                            <Stack Orientation="@Orientation.Horizontal" Wrap="@FlexWrap.Wrap" GapScale="@LayoutGap.Small">
                                 <a href="@GetTypeContextHref(item.Type.TypeId)">Open focused context</a>
                                 <a href="@GetTypeSymbolHref(item.Type.TypeId)">Inspect symbol</a>
-                            </div>
+                            </Stack>
 
                             @if (!string.IsNullOrWhiteSpace(item.Type.XmlSummary))
                             {
@@ -80,7 +80,7 @@ else
 
                             @if (_response.IncludeMembers)
                             {
-                                <div class="member-section">
+                                <Stack>
                                     <h4>Functions and members</h4>
                                     @if (item.Members.Count == 0)
                                     {
@@ -88,14 +88,14 @@ else
                                     }
                                     else
                                     {
-                                        <div class="member-list">
+                                        <Stack>
                                             @foreach (var member in item.Members)
                                             {
-                                                <article class="member-card">
-                                                    <div class="progress-meta">
-                                                        <span class="severity-pill severity-info">@member.Kind</span>
+                                                <Card>
+                                                    <Stack Orientation="@Orientation.Horizontal" AlignItems="@AlignItems.Center" Wrap="@FlexWrap.Wrap" GapScale="@LayoutGap.Small">
+                                                        <Badge Tone="@BadgeTone.Info">@member.Kind</Badge>
                                                         <strong>@member.DisplayName</strong>
-                                                    </div>
+                                                    </Stack>
                                                     <p>@member.ReturnTypeDisplayName</p>
                                                     @if (member.ParameterDisplayNames.Count > 0)
                                                     {
@@ -104,18 +104,18 @@ else
                                                     <p class="field-help">@member.Source.Path:@member.Source.Line</p>
                                                     <a href="@GetMemberContextHref(item.Type.TypeId, member.MemberId)">Open member context</a>
                                                     <a href="@GetMemberSymbolHref(item.Type.TypeId, member.MemberId)">Inspect symbol</a>
-                                                </article>
+                                                </Card>
                                             }
-                                        </div>
+                                        </Stack>
                                     }
-                                </div>
+                                </Stack>
                             }
-                        </article>
+                        </Card>
                     }
-                </div>
+                </Stack>
             }
         </SectionCard>
-    </div>
+    </Stack>
 }
 
 @code {

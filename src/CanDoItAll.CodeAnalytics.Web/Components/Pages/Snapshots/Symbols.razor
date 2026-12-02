@@ -11,20 +11,20 @@
 }
 else
 {
-    <div class="page-shell">
+    <Stack GapScale="@LayoutGap.Large">
         <SectionCard>
             <h1>Symbols</h1>
             <SnapshotTabs SnapshotId="@SnapshotId" ActiveTab="symbols" />
             <form method="get" class="search-form type-search-form">
-                <input type="text" name="search" value="@Search" placeholder="Search exact symbols, helpers, interfaces, or methods" />
-                <select name="project">
+                <input class="form-input ui-input ui-input--outlined" type="text" name="search" value="@Search" placeholder="Search exact symbols, helpers, interfaces, or methods" />
+                <select class="form-select ui-select ui-select--outlined" name="project">
                     <option value="">All projects</option>
                     @foreach (var projectName in _searchResponse.AvailableProjects)
                     {
                         <option value="@projectName" selected="@IsSelectedProject(projectName)">@projectName</option>
                     }
                 </select>
-                <select name="mode">
+                <select class="form-select ui-select ui-select--outlined" name="mode">
                     @foreach (var mode in Enum.GetValues<SymbolSearchMode>())
                     {
                         <option value="@mode" selected="@(mode == GetSearchMode())">@mode</option>
@@ -38,7 +38,7 @@ else
                 {
                     <input type="hidden" name="memberId" value="@SelectedMemberId" />
                 }
-                <button type="submit">Search</button>
+                <Button Type="submit" Text="Search" />
             </form>
         </SectionCard>
 
@@ -50,7 +50,7 @@ else
 
             @if (!string.IsNullOrWhiteSpace(_searchResponse.ValidationError))
             {
-                <p class="message-banner error-banner">@_searchResponse.ValidationError</p>
+                <Alert AlertStyle="@AlertStyle.Danger">@_searchResponse.ValidationError</Alert>
             }
             else if (string.IsNullOrWhiteSpace(Search))
             {
@@ -62,33 +62,33 @@ else
             }
             else
             {
-                <div class="type-browser-grid">
+                <Stack>
                     @foreach (var result in _searchResponse.Results)
                     {
-                        <article class="type-browser-card">
-                            <div class="type-browser-header">
+                        <Card>
+                            <Stack Orientation="@Orientation.Horizontal" JustifyContent="@JustifyContent.SpaceBetween">
                                 <div>
                                     <h3>@GetShortDisplayName(result.DisplayName)</h3>
                                     <p class="path-text">@result.Declaration</p>
                                 </div>
-                                <span class="severity-pill severity-info">@result.TargetKind</span>
-                            </div>
+                                <Badge Tone="@BadgeTone.Info">@result.TargetKind</Badge>
+                            </Stack>
 
-                            <div class="metadata-row">
+                            <Stack Orientation="@Orientation.Horizontal" Wrap="@FlexWrap.Wrap" GapScale="@LayoutGap.Small">
                                 <span><strong>Project</strong> @result.ProjectName</span>
                                 <span><strong>Module</strong> @result.ModuleName</span>
                                 <span><strong>Namespace</strong> @result.NamespaceName</span>
                                 <span><strong>Source</strong> @result.Path:@result.Line</span>
                                 <span><strong>Matched on</strong> @string.Join(", ", result.MatchFields)</span>
-                            </div>
+                            </Stack>
 
-                            <div class="action-links">
+                            <Stack Orientation="@Orientation.Horizontal" Wrap="@FlexWrap.Wrap" GapScale="@LayoutGap.Small">
                                 <a href="@GetInspectHref(result)">Inspect symbol</a>
                                 <a href="@GetFocusedContextHref(result)">Open focused context</a>
-                            </div>
-                        </article>
+                            </Stack>
+                        </Card>
                     }
-                </div>
+                </Stack>
             }
         </SectionCard>
 
@@ -100,24 +100,12 @@ else
                     <p>@_definitionResponse.Declaration</p>
                 </div>
 
-                <div class="summary-grid">
-                    <article class="stat-card">
-                        <span class="stat-label">Target</span>
-                        <strong class="stat-value-sm">@_definitionResponse.TargetKind</strong>
-                    </article>
-                    <article class="stat-card">
-                        <span class="stat-label">Project</span>
-                        <strong class="stat-value-sm">@_definitionResponse.ProjectName</strong>
-                    </article>
-                    <article class="stat-card">
-                        <span class="stat-label">Module</span>
-                        <strong class="stat-value-sm">@_definitionResponse.ModuleName</strong>
-                    </article>
-                    <article class="stat-card">
-                        <span class="stat-label">Location</span>
-                        <strong class="stat-value-sm">@_definitionResponse.Definition.Path:@_definitionResponse.Definition.StartLine</strong>
-                    </article>
-                </div>
+                <Grid Columns="1" ColumnsMd="2" ColumnsLg="3" Gap="@LayoutGap.Small">
+                    <SummaryTile Label="Target" Value="@_definitionResponse.TargetKind.ToString()" Compact="true" />
+                    <SummaryTile Label="Project" Value="@_definitionResponse.ProjectName" Compact="true" />
+                    <SummaryTile Label="Module" Value="@_definitionResponse.ModuleName" Compact="true" />
+                    <SummaryTile Label="Location" Value="@($"{_definitionResponse.Definition.Path}:{_definitionResponse.Definition.StartLine}")" Compact="true" />
+                </Grid>
 
                 @if (!string.IsNullOrWhiteSpace(_definitionResponse.XmlSummary))
                 {
@@ -148,20 +136,11 @@ else
                     <p>These sections keep exact symbol drilldowns separate so you can widen only where it helps.</p>
                 </div>
 
-                <div class="summary-grid">
-                    <article class="stat-card">
-                        <span class="stat-label">Members</span>
-                        <strong class="stat-value">@(_membersResponse?.Members.Count ?? 0)</strong>
-                    </article>
-                    <article class="stat-card">
-                        <span class="stat-label">Implementations</span>
-                        <strong class="stat-value">@(_implementationsResponse?.Implementations.Count ?? 0)</strong>
-                    </article>
-                    <article class="stat-card">
-                        <span class="stat-label">References</span>
-                        <strong class="stat-value">@(_referencesResponse?.TotalCount ?? 0)</strong>
-                    </article>
-                </div>
+                <Grid Columns="1" ColumnsMd="2" ColumnsLg="3" Gap="@LayoutGap.Small">
+                    <SummaryTile Label="Members" Value="@((_membersResponse?.Members.Count ?? 0).ToString())" Compact="true" />
+                    <SummaryTile Label="Implementations" Value="@((_implementationsResponse?.Implementations.Count ?? 0).ToString())" Compact="true" />
+                    <SummaryTile Label="References" Value="@((_referencesResponse?.TotalCount ?? 0).ToString())" Compact="true" />
+                </Grid>
             </SectionCard>
 
             <SectionCard>
@@ -176,29 +155,29 @@ else
                 }
                 else
                 {
-                    <div class="member-list">
+                    <Stack>
                         @foreach (var item in _membersResponse.Members)
                         {
-                            <article class="member-card">
-                                <div class="progress-meta">
-                                    <span class="severity-pill severity-info">@item.Kind</span>
+                            <Card>
+                                <Stack Orientation="@Orientation.Horizontal" AlignItems="@AlignItems.Center" Wrap="@FlexWrap.Wrap" GapScale="@LayoutGap.Small">
+                                    <Badge Tone="@BadgeTone.Info">@item.Kind</Badge>
                                     <strong>@item.DisplayName</strong>
-                                </div>
+                                </Stack>
                                 <p class="field-help">@item.Source.Path:@item.Source.Line</p>
-                                <div class="action-links">
+                                <Stack Orientation="@Orientation.Horizontal" Wrap="@FlexWrap.Wrap" GapScale="@LayoutGap.Small">
                                     <a href="@GetInspectHref(_definitionResponse.Type.TypeId, item.MemberId)">Inspect member</a>
                                     <a href="@GetFocusedContextHref(_definitionResponse.Type.TypeId, item.MemberId)">Open member context</a>
-                                </div>
-                            </article>
+                                </Stack>
+                            </Card>
                         }
-                    </div>
+                    </Stack>
                 }
             </SectionCard>
 
             <SectionCard>
                 <div class="panel-heading">
                     <h2>Implementations</h2>
-                    <p>Implementing or derived types for the selected symbol’s type.</p>
+                    <p>Implementing or derived types for the selected symbolĂ˘â‚¬â„˘s type.</p>
                 </div>
 
                 @if (_implementationsResponse is null || _implementationsResponse.Implementations.Count == 0)
@@ -207,22 +186,22 @@ else
                 }
                 else
                 {
-                    <div class="member-list">
+                    <Stack>
                         @foreach (var item in _implementationsResponse.Implementations)
                         {
-                            <article class="member-card">
-                                <div class="progress-meta">
-                                    <span class="severity-pill severity-info">@item.Kind</span>
+                            <Card>
+                                <Stack Orientation="@Orientation.Horizontal" AlignItems="@AlignItems.Center" Wrap="@FlexWrap.Wrap" GapScale="@LayoutGap.Small">
+                                    <Badge Tone="@BadgeTone.Info">@item.Kind</Badge>
                                     <strong>@item.Type.DisplayName</strong>
-                                </div>
+                                </Stack>
                                 <p class="field-help">@item.Type.Source.Path:@item.Type.Source.Line</p>
-                                <div class="action-links">
+                                <Stack Orientation="@Orientation.Horizontal" Wrap="@FlexWrap.Wrap" GapScale="@LayoutGap.Small">
                                     <a href="@GetInspectHref(item.Type.TypeId)">Inspect type</a>
                                     <a href="@GetFocusedContextHref(item.Type.TypeId)">Open focused context</a>
-                                </div>
-                            </article>
+                                </Stack>
+                            </Card>
                         }
-                    </div>
+                    </Stack>
                 }
             </SectionCard>
 
@@ -240,27 +219,27 @@ else
                 {
                     <p class="field-help">Showing @_referencesResponse.References.Count of @_referencesResponse.TotalCount references.</p>
 
-                    <div class="member-list">
+                    <Stack>
                         @foreach (var item in _referencesResponse.References)
                         {
-                            <article class="member-card">
-                                <div class="progress-meta">
-                                    <span class="severity-pill severity-info">@item.Kind</span>
+                            <Card>
+                                <Stack Orientation="@Orientation.Horizontal" AlignItems="@AlignItems.Center" Wrap="@FlexWrap.Wrap" GapScale="@LayoutGap.Small">
+                                    <Badge Tone="@BadgeTone.Info">@item.Kind</Badge>
                                     <strong>@item.SourceType.DisplayName</strong>
-                                </div>
+                                </Stack>
                                 @if (item.SourceMember is not null)
                                 {
                                     <p>@item.SourceMember.DisplayName</p>
                                 }
                                 <p class="field-help">@item.Path:@item.Line</p>
                                 <pre class="code-snippet"><code>@item.ContextExcerpt.Code</code></pre>
-                            </article>
+                            </Card>
                         }
-                    </div>
+                    </Stack>
                 }
             </SectionCard>
         }
-    </div>
+    </Stack>
 }
 
 @code {

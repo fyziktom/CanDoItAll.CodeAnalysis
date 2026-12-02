@@ -16,7 +16,7 @@ else
             <p>Each accordion shows only the code the analyzer decided was worth carrying into working memory.</p>
         </div>
 
-        <div class="accordion-list">
+        <Stack>
             @foreach (var file in Response.Files)
             {
                 <details class="file-accordion" open="@IsSeedFile(file.Path)">
@@ -26,7 +26,7 @@ else
                         <span>@file.Blocks.Count block(s)</span>
                         @if (IsBroadFile(file))
                         {
-                            <span class="severity-pill severity-warning">Broad excerpt</span>
+                            <Badge Tone="@BadgeTone.Warn">Broad excerpt</Badge>
                         }
                     </summary>
 
@@ -43,22 +43,22 @@ else
                         <p class="field-help">Selection: @fileReasonSummary</p>
                     }
 
-                    <div class="code-block-list">
+                    <Stack>
                         @foreach (var block in file.Blocks)
                         {
                             <article class="code-block">
-                                <div class="progress-meta">
-                                    <span class="severity-pill severity-info">@block.Kind</span>
+                                <Stack Orientation="@Orientation.Horizontal" AlignItems="@AlignItems.Center" Wrap="@FlexWrap.Wrap" GapScale="@LayoutGap.Small">
+                                    <Badge Tone="@BadgeTone.Info">@block.Kind</Badge>
                                     <strong>@block.Title</strong>
                                     <span>Lines @block.StartLine-@block.EndLine</span>
-                                </div>
+                                </Stack>
                                 <pre class="code-snippet"><code>@block.Code</code></pre>
                             </article>
                         }
-                    </div>
+                    </Stack>
                 </details>
             }
-        </div>
+        </Stack>
     </SectionCard>
 }
 

@@ -1,4 +1,67 @@
-@import url("styles/base.css");
-@import url("styles/forms.css");
-@import url("styles/snapshots.css");
-@import url("styles/responsive.css");
+.analysis-form,
+.search-form,
+.field,
+.recent-card,
+.detail-list,
+.file-summary,
+.code-block {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.type-search-form {
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    align-items: center;
+}
+
+.search-form button {
+    justify-self: start;
+}
+
+.field-help,
+.form-note,
+.empty-state,
+.panel-heading p {
+    color: var(--tone-text-muted);
+}
+
+.panel-heading {
+    margin-bottom: 1rem;
+}
+
+.recent-card,
+.file-accordion {
+    padding: 1rem;
+    background: var(--tone-surface);
+    border: 1px solid var(--tone-border);
+    border-radius: 0.75rem;
+}
+
+.detail-list {
+    padding-inline-start: 1.25rem;
+    list-style: disc;
+}
+
+.path-text {
+    overflow-wrap: anywhere;
+}
+
+.file-summary {
+    cursor: pointer;
+}
+
+.code-snippet {
+    overflow-x: auto;
+    padding: 0.75rem;
+    background: var(--tone-surface-soft);
+}
+
+.search-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.picker-status[data-state="error"] {
+    color: var(--tone-danger-soft-fg);
+}

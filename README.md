@@ -27,8 +27,7 @@ compatibility exception:
 This repository owns the reusable CodeAnalytics engine, its public NuGet packages, tests,
 local analysis tools, release adapter, and non-packable desktop sandbox.
 
-It does not own the future MCP host driver or `CanDoItAll.Components`; the sandbox
-consumes the published component package from nuget.org.
+The MCP host lives in `CanDoItAll.Mcp`. The desktop sandbox uses the pinned Components source.
 
 ## Packages
 
@@ -93,8 +92,7 @@ or separate test `.slnx` files. Start with unknown behavior intent; use the
 behavior-preserving implementation intent only after confirming that every change
 resolved to the expected body-only symbol.
 
-The sandbox references `CanDoItAll.Components.BaseLib` `0.1.15` from nuget.org through
-the root `NuGet.config`. It uses the shared theme, viewport layout, side menu, page
+Run `git submodule update --init` after cloning or pulling to restore the reviewed BaseLib revision. It uses the shared theme, viewport layout, side menu, page
 scaffolds, navigation, sections, forms, metrics, feedback, and overlay hosts.
 
 ## Validation

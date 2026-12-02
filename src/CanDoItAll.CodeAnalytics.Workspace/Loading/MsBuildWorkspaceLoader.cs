@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using CanDoItAll.CodeAnalytics.Domain.Diagnostics;
 using CanDoItAll.CodeAnalytics.Domain.Facts;
 using CanDoItAll.CodeAnalytics.Domain.Identifiers;
@@ -46,7 +47,7 @@ public sealed class MsBuildWorkspaceLoader {
 
         EnsureMsBuildRegistered();
 
-        var workspaceDiagnostics = new List<AnalysisDiagnostic>();
+        var workspaceDiagnostics = new ConcurrentQueue<AnalysisDiagnostic>();
         var workspace = MSBuildWorkspace.Create();
         workspace.RegisterWorkspaceFailedHandler(
             eventArgs => {
@@ -54,7 +55,7 @@ public sealed class MsBuildWorkspaceLoader {
                     ? AnalysisDiagnosticSeverity.Error
                     : AnalysisDiagnosticSeverity.Info;
 
-                workspaceDiagnostics.Add(
+                workspaceDiagnostics.Enqueue(
                     new AnalysisDiagnostic(
                         "WS0002",
                         severity,
@@ -99,7 +100,7 @@ public sealed class MsBuildWorkspaceLoader {
                 .ToHashSet(StringComparer.Ordinal);
 
             if (includedProjectIds.Count == 0) {
-                workspaceDiagnostics.Add(
+                workspaceDiagnostics.Enqueue(
                     new AnalysisDiagnostic(
                         "WS0004",
                         AnalysisDiagnosticSeverity.Error,
@@ -166,6 +167,10 @@ public sealed class MsBuildWorkspaceLoader {
                 workspaceDiagnostics.OrderBy(diagnostic => diagnostic.Code, StringComparer.Ordinal).ToArray(),
                 openResult.Solution,
                 workspace);
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) {
+            workspace.Dispose();
+            throw;
         }
         catch (Exception exception) {
             workspace.Dispose();

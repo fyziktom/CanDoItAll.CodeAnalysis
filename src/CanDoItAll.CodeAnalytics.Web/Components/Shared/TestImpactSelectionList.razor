@@ -1,4 +1,4 @@
-<div class="recent-list">
+<Stack>
     @foreach (var selection in Selections)
     {
         <div class="recent-card">
@@ -7,10 +7,8 @@
                    Wrap="@FlexWrap.Wrap"
                    GapScale="@LayoutGap.Small">
                 <strong>@selection.SuiteName / @selection.ProjectName</strong>
-                <span class="severity-pill @(Conditional ? "severity-warning" : "severity-completed")">
-                    @(Conditional ? "Conditional" : "Required")
-                </span>
-                <span class="severity-pill severity-info">@selection.ScopeKind</span>
+                <StatusBadge Tone="@(Conditional ? "warning" : "success")" Text="@(Conditional ? "Conditional" : "Required")" />
+                <Badge Tone="@BadgeTone.Info">@selection.ScopeKind</Badge>
             </Stack>
 
             @if (selection.ScopeKind == TestSelectionScopeKind.AllSuppliedSuites)
@@ -31,12 +29,12 @@
 
             @if (selection.Selectors.Count > 0)
             {
-                <div class="code-block-list">
+                <Stack>
                     @foreach (var selector in selection.Selectors)
                     {
                         <code class="code-snippet">@selector</code>
                     }
-                </div>
+                </Stack>
             }
 
             @if (selection.RepresentativeReasons.Count > 0)
@@ -46,7 +44,7 @@
                         <strong>Representative relationship paths</strong>
                         <span>@selection.RepresentativeReasons.Count bounded path(s)</span>
                     </summary>
-                    <div class="code-block-list">
+                    <Stack>
                         @foreach (var reason in selection.RepresentativeReasons)
                         {
                             <div class="code-block">
@@ -55,12 +53,12 @@
                                 <span>@reason.Steps.Count relationship step(s)</span>
                             </div>
                         }
-                    </div>
+                    </Stack>
                 </details>
             }
         </div>
     }
-</div>
+</Stack>
 
 @code {
     [Parameter, EditorRequired]

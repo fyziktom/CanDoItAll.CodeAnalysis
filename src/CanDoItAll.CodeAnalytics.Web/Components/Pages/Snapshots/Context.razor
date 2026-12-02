@@ -12,9 +12,9 @@
 }
 else
 {
-    <div class="page-shell">
+    <Stack GapScale="@LayoutGap.Large">
         <SectionCard>
-            <span class="eyebrow">Focused context</span>
+            <Badge Tone="@BadgeTone.Accent">Focused context</Badge>
             <h1>Focused Context</h1>
             <SnapshotTabs SnapshotId="@SnapshotId" />
             <p class="form-note">The context graph stays bounded around the selected seed so the next step can stay targeted.</p>
@@ -31,18 +31,18 @@ else
                 {
                     <input type="hidden" name="serviceId" value="@ServiceId" />
                 }
-                <select name="depth">
+                <select class="form-select ui-select ui-select--outlined" name="depth">
                     @for (var depthOption = 0; depthOption <= 5; depthOption++)
                     {
                         <option value="@depthOption" selected="@(depthOption == _response.Depth)">@depthOption hop(s)</option>
                     }
                 </select>
-                <button type="submit">Update depth</button>
+                <Button Type="submit" Text="Update depth" />
             </form>
         </SectionCard>
 
         <SectionCard>
-            <div class="metadata-row">
+            <Stack Orientation="@Orientation.Horizontal" Wrap="@FlexWrap.Wrap" GapScale="@LayoutGap.Small">
                 @if (_response.SeedService is not null)
                 {
                     <span><strong>Service</strong> @_response.SeedService.ServiceTypeDisplayName</span>
@@ -60,7 +60,7 @@ else
                 <span><strong>Precision</strong> @GetPrecisionLabel(_response.ResolvedPrecision)</span>
                 <span><strong>Types</strong> @_response.Types.Count</span>
                 <span><strong>Members</strong> @_response.Members.Count</span>
-            </div>
+            </Stack>
 
             @if (!string.IsNullOrWhiteSpace(_response.StrategyExplanation))
             {
@@ -73,7 +73,7 @@ else
             Response="_response"
             SnapshotId="@SnapshotId"
             LinkTypes="@true" />
-    </div>
+    </Stack>
 }
 
 @code {

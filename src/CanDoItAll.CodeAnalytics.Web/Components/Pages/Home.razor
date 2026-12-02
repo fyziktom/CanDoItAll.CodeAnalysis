@@ -15,17 +15,17 @@
 
             <form class="analysis-form" method="post" action="/analyze">
                 <FormField Text="Solution or project path">
-                    <div class="path-picker">
-                        <input id="workspacePathInput" type="text" name="solutionPath" value="@_defaultSolutionPath" />
+                    <Stack Orientation="@Orientation.Horizontal" AlignItems="@AlignItems.Center" GapScale="@LayoutGap.Small">
+                        <input class="form-input ui-input ui-input--outlined" id="workspacePathInput" type="text" name="solutionPath" value="@_defaultSolutionPath" />
                         <Button Text="Browse"
                                 Type="button"
-                                ButtonStyle="@ButtonStyle.Secondary"
+                                Tone="@ButtonTone.Secondary"
                                 Variant="@Variant.Outlined"
-                                class="path-picker-action"
+                                Class="shrink-0"
                                 data-workspace-picker
                                 data-target-id="workspacePathInput"
                                 data-status-id="pickerStatus" />
-                    </div>
+                    </Stack>
                     <small class="field-help">
                         Choose a <code>.sln</code>, <code>.slnx</code>, or <code>.csproj</code>. A project file runs scoped project analysis automatically.
                     </small>
@@ -33,7 +33,7 @@
                 </FormField>
 
                 <FormField Text="Project filter">
-                    <input type="text" name="scopeProjectNames" placeholder="Optional comma-separated project names" />
+                    <input class="form-input ui-input ui-input--outlined" type="text" name="scopeProjectNames" placeholder="Optional comma-separated project names" />
                     <small class="field-help">
                         Leave this empty to analyze the full solution, or use it to narrow a solution run to specific projects.
                     </small>
@@ -56,12 +56,12 @@
                     <Button Text="Open context lab"
                             Href="/context-lab"
                             Icon="account_tree"
-                            ButtonStyle="@ButtonStyle.Secondary"
+                            Tone="@ButtonTone.Secondary"
                             Variant="@Variant.Outlined" />
                     <Button Text="Open test impact lab"
                             Href="/test-impact-lab"
                             Icon="fact_check"
-                            ButtonStyle="@ButtonStyle.Secondary"
+                            Tone="@ButtonTone.Secondary"
                             Variant="@Variant.Outlined" />
                     <span class="form-note">The status page refreshes automatically while analysis is running.</span>
                 </Stack>
@@ -77,7 +77,7 @@
             }
             else
             {
-                <div class="recent-list">
+                <Stack>
                     @foreach (var item in _recentSnapshots)
                     {
                         <a class="recent-card" href="@($"/snapshots/{item.SnapshotId}")">
@@ -86,7 +86,7 @@
                             <span>@item.FindingCount findings / @item.DiagnosticCount diagnostics</span>
                         </a>
                     }
-                </div>
+                </Stack>
             }
         </SectionCard>
     </ChildContent>

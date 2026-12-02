@@ -11,7 +11,7 @@
 }
 else
 {
-    <div class="page-shell">
+    <Stack GapScale="@LayoutGap.Large">
         <SectionCard>
             <h1>Exports</h1>
             <SnapshotTabs SnapshotId="@SnapshotId" ActiveTab="exports" />
@@ -28,7 +28,7 @@ else
                 }
             </ul>
         </SectionCard>
-    </div>
+    </Stack>
 }
 
 @code {

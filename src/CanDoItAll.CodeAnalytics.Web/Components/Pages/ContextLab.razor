@@ -2,7 +2,7 @@
 
 <PageTitle>Focused Context Lab</PageTitle>
 
-<div class="page-shell">
+<Stack GapScale="@LayoutGap.Large">
     <PageHeader Eyebrow="Focused context tuning"
                 Title="Focused Context Lab"
                 Description="Run a bounded source-context pass from prompt text, optional project scope, relation hints, and explicit tags." />
@@ -16,17 +16,17 @@
         <form class="analysis-form" method="get">
             <label class="field">
                 <span>Solution or project path</span>
-                <div class="path-picker">
-                    <input id="labWorkspacePathInput" type="text" name="workspacePath" value="@GetWorkspacePath()" />
+                <Stack Orientation="@Orientation.Horizontal" AlignItems="@AlignItems.Center" GapScale="@LayoutGap.Small">
+                    <input class="form-input ui-input ui-input--outlined" id="labWorkspacePathInput" type="text" name="workspacePath" value="@GetWorkspacePath()" />
                     <Button Text="Browse"
                             Type="button"
-                            ButtonStyle="@ButtonStyle.Secondary"
+                            Tone="@ButtonTone.Secondary"
                             Variant="@Variant.Outlined"
-                            class="path-picker-action"
+                            Class="shrink-0"
                             data-workspace-picker
                             data-target-id="labWorkspacePathInput"
                             data-status-id="labPickerStatus" />
-                </div>
+                </Stack>
                 <small class="field-help">
                     Choose a <code>.sln</code>, <code>.slnx</code>, or <code>.csproj</code>. Use the project filter only when the workspace is a solution.
                 </small>
@@ -35,13 +35,13 @@
 
             <label class="field">
                 <span>Project filter</span>
-                <input type="text" name="projectFilter" value="@ProjectFilter" placeholder="Optional comma-separated project names" />
+                <input class="form-input ui-input ui-input--outlined" type="text" name="projectFilter" value="@ProjectFilter" placeholder="Optional comma-separated project names" />
                 <small class="field-help">This narrows a solution run before the focused-context query starts.</small>
             </label>
 
             <label class="field">
                 <span>Prompt text</span>
-                <textarea name="queryText" rows="4" placeholder="Exception text, compile error, method name, class name, or a short trouble description">@QueryText</textarea>
+                <textarea class="form-textarea ui-input ui-input--outlined" name="queryText" rows="4" placeholder="Exception text, compile error, method name, class name, or a short trouble description">@QueryText</textarea>
                 <small class="field-help">
                     The resolver first tries diagnostics, then members, types, and services. Use a specific method or class name when you want predictable matching.
                 </small>
@@ -49,20 +49,20 @@
 
             <label class="field">
                 <span>Tags</span>
-                <input type="text" name="tags" value="@Tags" placeholder="Optional tags such as Db, Ui, Service" />
+                <input class="form-input ui-input ui-input--outlined" type="text" name="tags" value="@Tags" placeholder="Optional tags such as Db, Ui, Service" />
                 <small class="field-help">Tags bias the traversal instead of expanding it without limits.</small>
             </label>
 
             <label class="field">
                 <span>Relation hints</span>
-                <input type="text" name="relationHints" value="@RelationHints" placeholder="Optional related classes, methods, components, projects, or paths" />
+                <input class="form-input ui-input ui-input--outlined" type="text" name="relationHints" value="@RelationHints" placeholder="Optional related classes, methods, components, projects, or paths" />
                 <small class="field-help">Use this when you need a seed plus a related area, such as <code>IClock</code> with <code>Workbench</code> or <code>DashboardPage</code>.</small>
             </label>
 
-            <div class="summary-grid">
+            <Grid Columns="1" ColumnsMd="2" ColumnsLg="3" Gap="@LayoutGap.Small">
                 <label class="field">
                     <span>Intent</span>
-                    <select name="intent">
+                    <select class="form-select ui-select ui-select--outlined" name="intent">
                         @foreach (var intentOption in Enum.GetValues<FocusedContextIntent>())
                         {
                             <option value="@intentOption" selected="@(intentOption == GetIntent())">@GetIntentLabel(intentOption)</option>
@@ -72,7 +72,7 @@
 
                 <label class="field">
                     <span>Precision</span>
-                    <select name="precision">
+                    <select class="form-select ui-select ui-select--outlined" name="precision">
                         @foreach (var precisionOption in Enum.GetValues<FocusedContextPrecision>())
                         {
                             <option value="@precisionOption" selected="@(precisionOption == GetPrecision())">@GetPrecisionLabel(precisionOption)</option>
@@ -82,7 +82,7 @@
 
                 <label class="field">
                     <span>Depth</span>
-                    <select name="depth">
+                    <select class="form-select ui-select ui-select--outlined" name="depth">
                         @for (var depthOption = 0; depthOption <= 5; depthOption++)
                         {
                             <option value="@depthOption" selected="@(depthOption == GetDepth())">@depthOption hop(s)</option>
@@ -94,7 +94,7 @@
                     <input type="checkbox" name="forceRefresh" value="true" checked="@ForceRefresh" />
                     <span>Force refresh snapshot</span>
                 </label>
-            </div>
+            </Grid>
 
             <Stack Orientation="@Orientation.Horizontal"
                    AlignItems="@AlignItems.Center"
@@ -103,7 +103,7 @@
                 <Button Text="Run focused context" Type="submit" Icon="search" />
                 <Button Text="Back to analysis"
                         Href="/"
-                        ButtonStyle="@ButtonStyle.Secondary"
+                        Tone="@ButtonTone.Secondary"
                         Variant="@Variant.Outlined" />
             </Stack>
         </form>
@@ -112,13 +112,13 @@
     @if (!string.IsNullOrWhiteSpace(_errorMessage))
     {
         <SectionCard>
-            <p class="message-banner error-banner">@_errorMessage</p>
+            <Alert AlertStyle="@AlertStyle.Danger">@_errorMessage</Alert>
         </SectionCard>
     }
     else if (_buildResponse is not null && _response is null)
     {
         <SectionCard>
-            <p class="message-banner warning-banner">A snapshot was built, but the prompt did not resolve to a bounded seed.</p>
+            <Alert AlertStyle="@AlertStyle.Warning">A snapshot was built, but the prompt did not resolve to a bounded seed.</Alert>
         </SectionCard>
     }
 
@@ -130,47 +130,23 @@
                 <p>Use this to judge whether the heuristic picked the right neighborhood before opening whole files.</p>
             </div>
 
-            <div class="summary-grid">
-                <div class="stat-card">
-                    <span class="stat-label">Snapshot</span>
-                    <strong class="path-text">@_buildResponse.Snapshot.SnapshotId</strong>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-label">Cache</span>
-                    <span class="stat-value-sm">@(_buildResponse.FromCache ? "Reused" : "Fresh")</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-label">Diagnostics</span>
-                    <span class="stat-value-sm">@_buildResponse.Diagnostics.Count</span>
-                </div>
+            <Grid Columns="1" ColumnsMd="2" ColumnsLg="3" Gap="@LayoutGap.Small">
+                <SummaryTile Label="Snapshot" Value="@_buildResponse.Snapshot.SnapshotId" Compact="true" />
+                <SummaryTile Label="Cache" Value="@(_buildResponse.FromCache ? "Reused" : "Fresh")" Compact="true" />
+                <SummaryTile Label="Diagnostics" Value="@_buildResponse.Diagnostics.Count.ToString()" Compact="true" />
                 @if (_response is not null)
                 {
-                    <div class="stat-card">
-                        <span class="stat-label">Selected Lines</span>
-                        <span class="stat-value-sm">@_response.Stats.SelectedLineCount</span>
-                    </div>
-                    <div class="stat-card">
-                        <span class="stat-label">Selection quality</span>
-                        <span class="stat-value-sm">@GetSelectionQuality()</span>
-                    </div>
-                    <div class="stat-card">
-                        <span class="stat-label">Intent</span>
-                        <span class="stat-value-sm">@GetIntentLabel(_response.ResolvedIntent)</span>
-                    </div>
-                    <div class="stat-card">
-                        <span class="stat-label">Precision</span>
-                        <span class="stat-value-sm">@GetPrecisionLabel(_response.ResolvedPrecision)</span>
-                    </div>
-                    <div class="stat-card">
-                        <span class="stat-label">Selection reasons</span>
-                        <span class="stat-value-sm">@_response.SelectionReasons.Count</span>
-                    </div>
+                    <SummaryTile Label="Selected Lines" Value="@_response.Stats.SelectedLineCount.ToString()" Compact="true" />
+                    <SummaryTile Label="Selection quality" Value="@GetSelectionQuality()" Compact="true" />
+                    <SummaryTile Label="Intent" Value="@GetIntentLabel(_response.ResolvedIntent)" Compact="true" />
+                    <SummaryTile Label="Precision" Value="@GetPrecisionLabel(_response.ResolvedPrecision)" Compact="true" />
+                    <SummaryTile Label="Selection reasons" Value="@_response.SelectionReasons.Count.ToString()" Compact="true" />
                 }
-            </div>
+            </Grid>
 
             @if (_response is not null)
             {
-                <div class="metadata-row">
+                <Stack Orientation="@Orientation.Horizontal" Wrap="@FlexWrap.Wrap" GapScale="@LayoutGap.Small">
                     @if (!string.IsNullOrWhiteSpace(_response.SeedExplanation))
                     {
                         <span><strong>Seed</strong> @_response.SeedExplanation</span>
@@ -190,7 +166,7 @@
                     <span><strong>Files</strong> @_response.Stats.FileCount</span>
                     <span><strong>Blocks</strong> @_response.Stats.BlockCount</span>
                     <span><strong>Total file lines</strong> @_response.Stats.TotalLineCount</span>
-                </div>
+                </Stack>
 
                 @if (!string.IsNullOrWhiteSpace(_response.StrategyExplanation))
                 {
@@ -199,36 +175,36 @@
 
                 @if (_response.FocusTags.Count > 0)
                 {
-                    <div class="chip-row">
+                    <Stack Orientation="@Orientation.Horizontal" Wrap="@FlexWrap.Wrap" GapScale="@LayoutGap.Small">
                         @foreach (var focusTag in _response.FocusTags)
                         {
-                            <span class="severity-pill severity-info">@focusTag</span>
+                            <Badge Tone="@BadgeTone.Info">@focusTag</Badge>
                         }
-                    </div>
+                    </Stack>
                 }
 
                 @if (_response.RelationHints.Count > 0)
                 {
-                    <div class="chip-row">
+                    <Stack Orientation="@Orientation.Horizontal" Wrap="@FlexWrap.Wrap" GapScale="@LayoutGap.Small">
                         @foreach (var relationHint in _response.RelationHints)
                         {
-                            <span class="severity-pill severity-info">@relationHint</span>
+                            <Badge Tone="@BadgeTone.Info">@relationHint</Badge>
                         }
-                    </div>
+                    </Stack>
                 }
 
                 @if (HasBroadSelection())
                 {
-                    <p class="message-banner warning-banner">
+                    <Alert AlertStyle="@AlertStyle.Warning">
                         This run still looks broad. One or more files are carrying large excerpts, so the graph likely needs another scoring or traversal adjustment.
-                    </p>
+                    </Alert>
                 }
 
                 @if (_response.ResolvedPrecision == FocusedContextPrecision.Outline)
                 {
-                    <p class="message-banner warning-banner">
+                    <Alert AlertStyle="@AlertStyle.Warning">
                         Outline precision keeps symbol paths, counts, and usage breadth without carrying code excerpts.
-                    </p>
+                    </Alert>
                 }
             }
         </SectionCard>
@@ -244,7 +220,7 @@
             ShowRelations="@false"
             ShowRelatedServices="@false" />
     }
-</div>
+</Stack>
 
 @code {
     [Parameter]

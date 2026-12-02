@@ -11,13 +11,13 @@
 }
 else
 {
-    <div class="page-shell">
+    <Stack GapScale="@LayoutGap.Large">
         <SectionCard>
             <h1>Dependencies</h1>
             <SnapshotTabs SnapshotId="@SnapshotId" ActiveTab="dependencies" />
             <form method="get" class="search-form">
-                <input type="text" name="search" value="@Search" placeholder="Filter modules" />
-                <button type="submit">Filter</button>
+                <input class="form-input ui-input ui-input--outlined" type="text" name="search" value="@Search" placeholder="Filter modules" />
+                <Button Type="submit" Text="Filter" />
             </form>
         </SectionCard>
 
@@ -47,7 +47,7 @@ else
                 </ul>
             }
         </SectionCard>
-    </div>
+    </Stack>
 }
 
 @code {

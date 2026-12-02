@@ -78,30 +78,30 @@
         <p>Summaries and source anchors for the classes currently inside the focused neighborhood.</p>
     </div>
 
-    <div class="type-browser-grid">
+    <Stack>
         @foreach (var type in Response.Types)
         {
-            <article class="type-browser-card">
-                <div class="type-browser-header">
+            <Card>
+                <Stack Orientation="@Orientation.Horizontal" JustifyContent="@JustifyContent.SpaceBetween">
                     <div>
                         <h3>@type.DisplayName</h3>
                         <p class="field-help">@type.Source.Path:@type.Source.Line</p>
                     </div>
-                    <span class="severity-pill severity-info">@type.Kind</span>
-                </div>
+                    <Badge Tone="@BadgeTone.Info">@type.Kind</Badge>
+                </Stack>
                 @if (!string.IsNullOrWhiteSpace(type.XmlSummary))
                 {
                     <p>@type.XmlSummary</p>
                 }
                 @if (LinkTypes)
                 {
-                    <div class="action-links">
+                    <Stack Orientation="@Orientation.Horizontal" Wrap="@FlexWrap.Wrap" GapScale="@LayoutGap.Small">
                         <a href="@GetTypeContextHref(type.TypeId)">Recenter on this type</a>
-                    </div>
+                    </Stack>
                 }
-            </article>
+            </Card>
         }
-    </div>
+    </Stack>
 
     @if (ShowMembers)
     {
@@ -110,14 +110,14 @@
             <p>These functions and members sit inside the selected neighborhood.</p>
         </div>
 
-        <div class="member-list">
+        <Stack>
             @foreach (var member in Response.Members)
             {
-                <article class="member-card">
-                    <div class="progress-meta">
-                        <span class="severity-pill severity-info">@member.Kind</span>
+                <Card>
+                    <Stack Orientation="@Orientation.Horizontal" AlignItems="@AlignItems.Center" Wrap="@FlexWrap.Wrap" GapScale="@LayoutGap.Small">
+                        <Badge Tone="@BadgeTone.Info">@member.Kind</Badge>
                         <strong>@member.DisplayName</strong>
-                    </div>
+                    </Stack>
                     <p>@member.ReturnTypeDisplayName</p>
                     @if (member.ParameterDisplayNames.Count > 0)
                     {
@@ -131,9 +131,9 @@
                     {
                         <p class="field-help">Selection: @memberReasonSummary</p>
                     }
-                </article>
+                </Card>
             }
-        </div>
+        </Stack>
     }
 
     @if (ShowRelations)

@@ -8,6 +8,13 @@ namespace CanDoItAll.CodeAnalytics.Tests.Integration;
 
 public sealed class SolutionInventoryFacts {
     [Fact]
+    public async Task Cancelled_workspace_load_propagates_cancellation() {
+        var loader = new MsBuildWorkspaceLoader(new AnalysisRequestNormalizer(), new ProjectFileInventoryReader());
+        var request = new AnalysisRequest(FixturePaths.GetFixtureSolutionPath(), [], [], true, true, true, true, true);
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => loader.LoadAsync(request, new CancellationToken(true)));
+    }
+
+    [Fact]
     public async Task SolutionInventory_is_deterministic_and_reports_invalid_paths() {
         FixtureSolutionHost.EnsurePrepared();
         var loader = new MsBuildWorkspaceLoader(new AnalysisRequestNormalizer(), new ProjectFileInventoryReader());
