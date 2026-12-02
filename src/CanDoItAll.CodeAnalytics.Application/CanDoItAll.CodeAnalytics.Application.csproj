@@ -5,7 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>true</IsPackable>
-    <Description>Engine facade for building snapshots and serving dashboard, symbol, focused-context, inventory, persistence, and export queries.</Description>
+    <Description>Build, cache and query C# architecture snapshots and select impacted tests from changed source using Roslyn workspaces.</Description>
 </PropertyGroup>
 
   <ItemGroup>

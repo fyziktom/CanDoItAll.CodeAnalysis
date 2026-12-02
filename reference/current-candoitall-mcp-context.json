@@ -1,8 +1,8 @@
 {
-  "hostRepoName": "CanDoItAll",
-  "sdkVersion": "10.0.302",
+  "hostRepoName": "CanDoItAll.Mcp",
+  "sdkVersion": "10.0.403",
   "rollForward": "latestPatch",
-  "solutionFile": "CanDoItAll.slnx",
+  "solutionFile": "CanDoItAll.Mcp.slnx",
   "targetFramework": "net10.0",
   "environmentVariablePrefix": "CanDoItAllMcp_",
   "currentMcpProjects": [
@@ -10,30 +10,25 @@
     "CanDoItAll.Mcp.Core",
     "CanDoItAll.Mcp.DotNetWatch",
     "CanDoItAll.Mcp.LocalRuntime",
-    "CanDoItAll.Mcp.ProjectStructure",
-    "CanDoItAll.Mcp.SshOps"
+    "CanDoItAll.Mcp.SshOps",
+    "CanDoItAll.Mcp.CodeAnalytics",
+    "CanDoItAll.Mcp.Mermaid"
   ],
   "currentServerIds": [
     "candoitall_dotnetwatch",
     "candoitall_sshops",
     "candoitall_components",
-    "candoitall_projectstructure"
+    "candoitall_codeanalytics",
+    "candoitall_mermaid"
   ],
   "coreFiles": [
     "src/CanDoItAll.Mcp.Core/Contracts/McpToolEnvelope.cs",
     "src/CanDoItAll.Mcp.Core/Identity/IdentifierFactories.cs",
     "src/CanDoItAll.Mcp.Core/Operations/OperationPrimitives.cs"
   ],
-  "futureDriver": {
+  "driver": {
     "project": "CanDoItAll.Mcp.CodeAnalytics",
-    "toolPrefix": "code_analytics_",
-    "expectedTouchPoints": [
-      "src/CanDoItAll.Mcp.CodeAnalytics/*",
-      "tests/CanDoItAll.Mcp.CodeAnalytics.Tests/*",
-      ".vscode/mcp.json",
-      "CanDoItAll.Mcp.CodeAnalytics.settings.example.json",
-      "tools/Reinstall-CanDoItAllMcps.ps1",
-      "codex/README.md"
-    ]
+    "registration": "candoitall_codeanalytics",
+    "toolPrefix": "code_analytics_"
   }
 }

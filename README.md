@@ -1,10 +1,8 @@
 # CanDoItAll.CodeAnalysis
 
 [![CI](https://github.com/fyziktom/CanDoItAll.CodeAnalysis/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/fyziktom/CanDoItAll.CodeAnalysis/actions/workflows/ci.yml)
-[![Analysis version](https://img.shields.io/nuget/v/CanDoItAll.CodeAnalytics.Analysis.svg?logo=nuget&label=Analysis)](https://www.nuget.org/packages/CanDoItAll.CodeAnalytics.Analysis)
-[![Analysis downloads](https://img.shields.io/nuget/dt/CanDoItAll.CodeAnalytics.Analysis.svg?logo=nuget&label=Analysis%20downloads)](https://www.nuget.org/packages/CanDoItAll.CodeAnalytics.Analysis)
-[![Rendering version](https://img.shields.io/nuget/v/CanDoItAll.CodeAnalytics.Rendering.svg?logo=nuget&label=Rendering)](https://www.nuget.org/packages/CanDoItAll.CodeAnalytics.Rendering)
-[![Rendering downloads](https://img.shields.io/nuget/dt/CanDoItAll.CodeAnalytics.Rendering.svg?logo=nuget&label=Rendering%20downloads)](https://www.nuget.org/packages/CanDoItAll.CodeAnalytics.Rendering)
+[![Application version](https://img.shields.io/nuget/v/CanDoItAll.CodeAnalytics.Application.svg?logo=nuget&label=Application)](https://www.nuget.org/packages/CanDoItAll.CodeAnalytics.Application)
+[![Application downloads](https://img.shields.io/nuget/dt/CanDoItAll.CodeAnalytics.Application.svg?logo=nuget&label=Application%20downloads)](https://www.nuget.org/packages/CanDoItAll.CodeAnalytics.Application)
 [![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/download/dotnet/10.0)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -20,7 +18,7 @@ compatibility exception:
 - Repository and source URL: `CanDoItAll.CodeAnalysis`
 - Canonical solution: `CanDoItAll.CodeAnalsis.slnx`
 - Project and namespace family: `CanDoItAll.CodeAnalytics.*`
-- Future host driver: `CanDoItAll.Mcp.CodeAnalytics`
+- MCP host: `CanDoItAll.Mcp.CodeAnalytics`
 
 ## Ownership
 
@@ -46,9 +44,11 @@ The reusable engine is published as library packages; the Web project is only a 
 
 `CanDoItAll.CodeAnalytics.Web`, `tools/*`, `tests/*`, and `tests/fixtures/*` are non-packable. See `reference/publishing-readiness.md`.
 
+Install the engine facade with `dotnet add package CanDoItAll.CodeAnalytics.Application`. Its transitive dependencies supply the rest of the engine. [Package guide](docs/package/README.md)
+
 ## Engine API
 
-The main contract is `ICodeAnalyticsApplicationService` in `CanDoItAll.CodeAnalytics.Abstractions`.
+The eight libraries share the package version in [Directory.Build.props](Directory.Build.props). The main contract is `ICodeAnalyticsApplicationService` in `CanDoItAll.CodeAnalytics.Abstractions`.
 
 Common workflows:
 
@@ -74,9 +74,10 @@ The EF work is static analysis, not runtime query tuning. `CanDoItAll.CodeAnalyt
 
 ## Desktop Sandbox
 
-Run the sandbox app for large-screen local inspection:
+Use the SDK selected by [global.json](global.json). Initialize the Components submodule and start the desktop inspection app.
 
 ```powershell
+git submodule update --init
 dotnet run --project .\src\CanDoItAll.CodeAnalytics.Web\CanDoItAll.CodeAnalytics.Web.csproj --urls http://127.0.0.1:5294
 ```
 
@@ -92,7 +93,7 @@ or separate test `.slnx` files. Start with unknown behavior intent; use the
 behavior-preserving implementation intent only after confirming that every change
 resolved to the expected body-only symbol.
 
-Run `git submodule update --init` after cloning or pulling to restore the reviewed BaseLib revision. It uses the shared theme, viewport layout, side menu, page
+The pinned BaseLib revision supplies the shared theme, viewport layout, side menu, page
 scaffolds, navigation, sections, forms, metrics, feedback, and overlay hosts.
 
 ## Validation
@@ -116,8 +117,7 @@ Preview or execute the repository-owned package adapter:
 
 ```powershell
 .\tools\deployment\nugets\Build-NuGets.ps1 -WhatIf
-.\tools\deployment\nugets\Build-NuGets.ps1 -Version 0.1.5
-.\tools\deployment\nugets\Build-NuGets.ps1 -Version 0.2.0 -PrereleaseSuffix '-preview.1'
+.\tools\deployment\nugets\Build-NuGets.ps1 -PrereleaseSuffix '-preview.1'
 .\tools\deployment\nugets\Build-NuGets.ps1 -Configuration Release -OutputDirectory .\artifacts\packages
 ```
 
@@ -138,7 +138,7 @@ snapshot output, artifacts, or machine-local paths.
 - `CONTRIBUTING.md` - contribution and validation guide.
 - `docs/repository-standards.md` - shared-standard adoption and compatibility exceptions.
 - `architecture/adrs/` - accepted publishing-prep decisions.
-- `reference/` - package, API, sandbox, EF, performance, and future-driver reference docs.
+- `reference/` - package, API, sandbox, EF, performance, and MCP integration reference docs.
 - `reference/test-impact-analysis.md` - live impacted-test selection, containment, and fallback contract.
 - `codex/bundles/CanDoItAll.CodeAnalsis.PublishPrepBundle` - execution bundle and proof artifacts for this publishing-prep wave.
 

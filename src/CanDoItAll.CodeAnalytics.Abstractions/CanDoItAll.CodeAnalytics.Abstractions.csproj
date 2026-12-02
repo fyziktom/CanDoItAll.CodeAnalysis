@@ -5,7 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>true</IsPackable>
-    <Description>Public commands, queries, responses, enums, and service contracts for the CanDoItAll CodeAnalytics engine.</Description>
+    <Description>Commands, queries, results and service contracts for C# architecture snapshots, symbol inspection and live impacted-test selection.</Description>
   </PropertyGroup>
 
   <ItemGroup>

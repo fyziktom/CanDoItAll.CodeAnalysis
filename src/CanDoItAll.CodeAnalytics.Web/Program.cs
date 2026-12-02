@@ -81,7 +81,7 @@ public class Program {
             repoRoot);
 
         services.AddSingleton(new CodeAnalyticsWebSettings(defaultSolutionPath, outputRootPath));
-        services.AddSingleton(new CodeAnalyticsApplicationOptions(outputRootPath, "0.1.0"));
+        services.AddSingleton(new CodeAnalyticsApplicationOptions(outputRootPath, CodeAnalyticsApplicationOptions.DefaultGeneratorVersion));
         services.AddSingleton<AnalysisRequestNormalizer>();
         services.AddSingleton<ProjectFileInventoryReader>();
         services.AddSingleton<MsBuildWorkspaceLoader>();

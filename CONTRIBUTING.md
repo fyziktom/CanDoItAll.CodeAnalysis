@@ -10,7 +10,8 @@ handle `fyziktom`. Wait for approval before preparing or opening a pull request.
 
 1. Install the .NET SDK pinned by `global.json`.
 2. Run commands from the repository root in Windows PowerShell or PowerShell 7.
-3. Use the canonical solution file, `CanDoItAll.CodeAnalsis.slnx`.
+3. Run `git submodule update --init` to obtain the desktop sandbox dependency.
+4. Use the canonical solution file, `CanDoItAll.CodeAnalsis.slnx`.
 
 ## Validation
 

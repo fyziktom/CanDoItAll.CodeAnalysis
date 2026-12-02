@@ -23,13 +23,13 @@ This repository publishes reusable CodeAnalytics libraries and keeps the desktop
 All packable projects inherit common metadata from `Directory.Build.props` and
 `Directory.Build.targets`: the SPDX MIT license expression, the approved package icon, the
 `https://aicandoitall.com` project URL, canonical source repository URL, authors, package
-tags, package base version, SourceLink repository metadata, and root README packaging. Each
+tags, package base version, SourceLink repository metadata, and the [consumer README](../docs/package/README.md). Each
 packable production project declares an explicit description in its `.csproj`.
 
 ## Pack Commands
 
 ```powershell
-.\tools\deployment\nugets\Build-NuGets.ps1 -Version 0.1.5
+.\tools\deployment\nugets\Build-NuGets.ps1 -PrereleaseSuffix '-preview.1'
 .\tools\deployment\nugets\Build-NuGets.ps1 -Configuration Release -OutputDirectory .\artifacts\packages
 ```
 
@@ -53,7 +53,7 @@ Before publishing, rerun the segmented validation matrix in `codex/validation-ma
 
 ## Not Published In This Wave
 
-- The future `CanDoItAll.Mcp.CodeAnalytics` host driver.
+- The separately distributed `CanDoItAll.Mcp.CodeAnalytics` host driver.
 - Optional split packages such as `Facts.EfCore`, `FocusedContext`, `SymbolQueries`, or `Storage.FileSystem`.
 - Desktop sandbox as a NuGet package.
 - Scenario harnesses as tools.

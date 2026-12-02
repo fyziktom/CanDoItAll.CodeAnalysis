@@ -48,10 +48,14 @@ response keeps required and conditional selections separate and reports complete
 confidence, workspace health, resolved symbols, containment opportunities, fallback
 scope, and diagnostics. See `test-impact-analysis.md`.
 
-## Versioning Posture
+## Package and generator versions
 
-Packages are `0.1.0` during publishing preparation. Public contracts should be treated as pre-1.0 and can still change, but package descriptions and docs should only claim implemented behavior.
+All eight libraries use the package version in [Directory.Build.props](../Directory.Build.props).
+The sandbox includes the engine build version in snapshot cache keys. Existing snapshots
+remain readable by ID.
 
-## Future Driver
+## MCP integration
 
-`CanDoItAll.Mcp.CodeAnalytics` is a future host-driver project. It should depend on the engine facade and map MCP tools to application-service calls. This repository should remain transport-agnostic and should not copy `CanDoItAll.Mcp.Core` host envelopes or runtime contracts.
+The [CodeAnalytics MCP](https://github.com/fyziktom/CanDoItAll.Mcp/tree/development/src/CanDoItAll.Mcp.CodeAnalytics)
+maps stdio tools to the same engine contracts. Use `code_analytics_snapshot_prepare` for a
+compact result, followed by a focused query with the returned snapshot ID.

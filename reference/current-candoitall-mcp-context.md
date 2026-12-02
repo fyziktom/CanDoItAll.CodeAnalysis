@@ -1,32 +1,15 @@
-# Current CanDoItAll MCP Context
+# CodeAnalytics MCP integration
 
-## Host repo facts
+The [MCP repository](https://github.com/fyziktom/CanDoItAll.Mcp) owns the stdio host
+and its tool contracts. The [build and installation guide](https://github.com/fyziktom/CanDoItAll.Mcp/blob/development/docs/build-test-and-resetup.md)
+describes the sibling checkout layout and the staged installer in the main CanDoItAll workspace.
 
-- Host solution file: `CanDoItAll.slnx`
-- SDK pin: `10.0.302` with `latestPatch`
-- Current MCP project family:
-  - `CanDoItAll.Mcp.Components`
-  - `CanDoItAll.Mcp.Core`
-  - `CanDoItAll.Mcp.DotNetWatch`
-  - `CanDoItAll.Mcp.LocalRuntime`
-  - `CanDoItAll.Mcp.ProjectStructure`
-  - `CanDoItAll.Mcp.SshOps`
+Clients register `candoitall_codeanalytics` with the installed executable and an explicit
+`--settings` path. The [settings example](CanDoItAll.Mcp.CodeAnalytics.settings.example.json)
+assumes the server starts in this engine checkout and analyzes its solution. The server
+also accepts overrides with the `CanDoItAllMcp_` prefix.
 
-## Current MCP registrations
-
-- `candoitall_dotnetwatch`
-- `candoitall_sshops`
-- `candoitall_components`
-- `candoitall_projectstructure`
-
-## Repeating host patterns
-
-- `Host.CreateEmptyApplicationBuilder(settings: null)`
-- JSON settings files resolved through `--settings`
-- `CanDoItAllMcp_` environment-variable prefix
-- Explicit options binding and startup validation
-- `AddMcpServer().WithStdioServerTransport().WithTools<...>()`
-
-## Implication for this repo
-
-`CanDoItAll.CodeAnalsis` should stay engine-first and transport-agnostic so the future `CanDoItAll.Mcp.CodeAnalytics` layer is mostly mapping, settings, and registration work.
+Use `code_analytics_snapshot_prepare` to obtain a snapshot ID and workspace diagnostics,
+then query the relevant symbols or facts. Live test-impact analysis takes changed files
+and test workspaces independently. Use the running server's `tools/list` for the complete
+tool inventory. The tool-surface proposal in this folder records the original design.

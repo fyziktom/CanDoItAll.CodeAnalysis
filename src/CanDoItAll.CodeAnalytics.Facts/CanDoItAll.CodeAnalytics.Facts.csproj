@@ -5,7 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>true</IsPackable>
-    <Description>Roslyn fact collectors for projects, symbols, dependency injection, and static EF Core persistence metadata.</Description>
+    <Description>Roslyn collectors for symbols, dependency injection and EF Core persistence metadata, plus the semantic graph used for impacted-test selection.</Description>
 </PropertyGroup>
 
   <ItemGroup>

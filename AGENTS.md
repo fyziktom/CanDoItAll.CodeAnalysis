@@ -13,7 +13,7 @@ explicit `CANDOITALL_SHAREDINFO_ROOT` or nearby sibling locations.
 
 - This repository owns the reusable CodeAnalytics engine, its NuGet packages, tests,
   local analysis tools, and the non-packable desktop sandbox.
-- It does not own the future MCP host driver or the shared CanDoItAll component
+- It does not own the MCP host driver or the shared CanDoItAll component
   libraries. Shipping dependencies on sibling repositories must use published packages.
 
 ## Commands

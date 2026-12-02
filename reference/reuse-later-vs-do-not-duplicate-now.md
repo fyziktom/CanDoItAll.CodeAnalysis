@@ -5,7 +5,7 @@
 - `Contracts/McpToolEnvelope.cs`
 - `Identity/IdentifierFactories.cs`
 - `Operations/OperationPrimitives.cs`
-- Host-side logging, correlation, and secret-redaction helpers when the future driver needs them
+- Host-side logging, correlation, and secret-redaction helpers in the MCP adapter
 
 ## Do not duplicate now in the standalone repo
 
@@ -21,4 +21,4 @@
 - Transport-agnostic analysis contracts
 - Deterministic snapshot and export pipeline
 - SSR-first inspection UI
-- Compatibility reference artifacts that keep the future driver seam thin
+- Compatibility reference artifacts that document the adapter boundary

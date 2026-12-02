@@ -9,7 +9,7 @@ repository owns the implementation and the compatibility exceptions below.
 - Production projects live under `src`, tests under `tests`, and new automation under
   `tools/<area>`.
 - NuGet restore sources are deterministic through the root `NuGet.config`.
-- Packable projects embed the repository `LICENSE` and use distinct project and source
+- Packable projects declare the SPDX MIT license expression and use distinct project and source
   repository URLs.
 - Only the non-packable desktop sandbox uses BaseLib from the pinned Components submodule.
 
