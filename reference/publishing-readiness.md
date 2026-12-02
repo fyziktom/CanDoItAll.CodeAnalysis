@@ -47,6 +47,13 @@ Get-ChildItem .\artifacts\packages -Filter *.nupkg -Recurse | ForEach-Object {
 
 The package set must not contain Web app assets, tests, fixtures, Codex bundle proof, local snapshot output, `.artifacts` contents, or machine-local paths.
 
+## Installed package check
+
+CI restores [the standalone consumer](../tests/PackageConsumer/PackageConsumer.csproj)
+from the candidate package directory into a fresh NuGet cache and opens a C# project.
+This checks the Roslyn build-host files and SDK assembly loading at runtime. Use the
+[workflow commands](../.github/workflows/ci.yml) to repeat this against a local pack.
+
 ## Release Gate
 
 Before publishing, rerun the segmented validation matrix in `codex/validation-matrix.md`, then rerun package contents and nuspec inspection against the final `.nupkg` files.

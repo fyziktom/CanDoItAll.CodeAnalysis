@@ -30,7 +30,15 @@ jobs:
         shell: pwsh
         run: >
           ./tools/deployment/nugets/Build-NuGets.ps1
-          -Configuration Release
+          -Configuration Release -OutputDirectory ./artifacts/packages
+
+      - name: Open a workspace from the packed Application package
+        shell: pwsh
+        run: |
+          $project = './tests/PackageConsumer/PackageConsumer.csproj'
+          dotnet restore $project --configfile ./tests/PackageConsumer/NuGet.config --packages "$env:RUNNER_TEMP/consumer-packages"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet run --project $project --configuration Release --no-restore -- ./tests/fixtures/Fixture.TestImpact/src/Fixture.TestImpact.Product/Fixture.TestImpact.Product.csproj
 
       - name: Upload packages
         uses: actions/upload-artifact@v4
