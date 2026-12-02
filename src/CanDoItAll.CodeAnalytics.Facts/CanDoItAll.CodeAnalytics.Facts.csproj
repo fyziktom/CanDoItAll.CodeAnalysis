@@ -10,7 +10,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\CanDoItAll.CodeAnalytics.Domain\CanDoItAll.CodeAnalytics.Domain.csproj" />
-    <ProjectReference Include="..\CanDoItAll.CodeAnalytics.Workspace\CanDoItAll.CodeAnalytics.Workspace.csproj" />
+    <ProjectReference Include="..\CanDoItAll.CodeAnalytics.Workspace\CanDoItAll.CodeAnalytics.Workspace.csproj" PrivateAssets="none" />
   </ItemGroup>
 
   <ItemGroup>

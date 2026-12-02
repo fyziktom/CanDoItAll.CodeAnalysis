@@ -13,13 +13,13 @@ It brings in the seven engine libraries.
 dotnet add package CanDoItAll.CodeAnalytics.Application
 ```
 
-Add these references to the same executable project. The direct Roslyn reference
-copies its build host next to the executable. MSBuild Locator loads the build assemblies
-from the installed SDK, so their NuGet runtime assets must be excluded.
+The Workspace package passes Roslyn's build-host files through to the executable.
+MSBuild Locator loads build assemblies from the installed SDK. Declare the following
+runtime exclusions in the executable project to keep NuGet from copying competing
+assemblies into its output.
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="5.6.0" />
   <PackageReference Include="Microsoft.Build.Framework" Version="18.8.2" PrivateAssets="all" ExcludeAssets="runtime" />
   <PackageReference Include="Microsoft.NET.StringTools" Version="18.8.2" PrivateAssets="all" ExcludeAssets="runtime" />
 </ItemGroup>

@@ -44,7 +44,7 @@ The reusable engine is published as library packages; the Web project is only a 
 
 `CanDoItAll.CodeAnalytics.Web`, `tools/*`, `tests/*`, and `tests/fixtures/*` are non-packable. See `reference/publishing-readiness.md`.
 
-For an executable that opens workspaces, reference the Application facade and configure Roslyn's build host and MSBuild runtime assets as shown in the [package guide](docs/package/README.md).
+For an executable that opens workspaces, reference the Application facade and exclude the SDK-supplied MSBuild runtime assets as shown in the [package guide](docs/package/README.md).
 
 ## Engine API
 

@@ -16,7 +16,7 @@
     <ProjectReference Include="..\CanDoItAll.CodeAnalytics.Facts\CanDoItAll.CodeAnalytics.Facts.csproj" />
     <ProjectReference Include="..\CanDoItAll.CodeAnalytics.Rendering\CanDoItAll.CodeAnalytics.Rendering.csproj" />
     <ProjectReference Include="..\CanDoItAll.CodeAnalytics.Storage\CanDoItAll.CodeAnalytics.Storage.csproj" />
-    <ProjectReference Include="..\CanDoItAll.CodeAnalytics.Workspace\CanDoItAll.CodeAnalytics.Workspace.csproj" />
+    <ProjectReference Include="..\CanDoItAll.CodeAnalytics.Workspace\CanDoItAll.CodeAnalytics.Workspace.csproj" PrivateAssets="none" />
   </ItemGroup>
 
 </Project>
