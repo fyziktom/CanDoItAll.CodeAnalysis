@@ -42,7 +42,7 @@ OutputDirectory.
 .\tools\deployment\nugets\Build-NuGets.ps1 -Version '0.1.5'
 
 .EXAMPLE
-.\tools\deployment\nugets\Build-NuGets.ps1 -Version '0.2.0' -PrereleaseSuffix '-preview.1'
+.\tools\deployment\nugets\Build-NuGets.ps1 -Version '0.3.0' -PrereleaseSuffix '-preview.1'
 
 .EXAMPLE
 .\tools\deployment\nugets\Build-NuGets.ps1 -OutputDirectory C:\packages\codeanalytics
