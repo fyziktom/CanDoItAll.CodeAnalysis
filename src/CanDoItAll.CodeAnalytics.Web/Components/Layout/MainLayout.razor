@@ -58,8 +58,11 @@
         }
     }
 
-    private Task NavigateAsync(SideMenuSelection selection)
-    {
+    private Task NavigateAsync(SideMenuSelection selection) {
+        if (selection.Source == SideMenuSelectionSource.External) {
+            return Task.CompletedTask;
+        }
+
         var route = selection.ItemId switch
         {
             "analysis" => "/",
