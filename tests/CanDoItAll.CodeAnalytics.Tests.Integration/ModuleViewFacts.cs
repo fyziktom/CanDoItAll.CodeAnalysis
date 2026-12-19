@@ -12,7 +12,7 @@ namespace CanDoItAll.CodeAnalytics.Tests.Integration;
 public sealed class ModuleViewFacts {
     [Fact]
     public async Task ModuleView_captures_module_dependencies() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         var loader = new MsBuildWorkspaceLoader(new AnalysisRequestNormalizer(), new ProjectFileInventoryReader());
         var symbolCollector = new SymbolFactsCollector(new XmlDocumentationNormalizer());
         var dependencyCollector = new DependencyFactCollector();

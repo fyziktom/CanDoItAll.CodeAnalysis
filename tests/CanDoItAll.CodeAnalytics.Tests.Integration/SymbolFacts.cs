@@ -11,7 +11,7 @@ namespace CanDoItAll.CodeAnalytics.Tests.Integration;
 public sealed class SymbolFacts {
     [Fact]
     public async Task Symbol_collector_reads_types_members_and_xml_summaries() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         var loader = new MsBuildWorkspaceLoader(new AnalysisRequestNormalizer(), new ProjectFileInventoryReader());
         var collector = new SymbolFactsCollector(new XmlDocumentationNormalizer());
 

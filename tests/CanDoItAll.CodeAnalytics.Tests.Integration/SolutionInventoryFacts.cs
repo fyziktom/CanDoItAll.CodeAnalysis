@@ -16,7 +16,7 @@ public sealed class SolutionInventoryFacts {
 
     [Fact]
     public async Task SolutionInventory_is_deterministic_and_reports_invalid_paths() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         var loader = new MsBuildWorkspaceLoader(new AnalysisRequestNormalizer(), new ProjectFileInventoryReader());
 
         using var first = await loader.LoadAsync(new AnalysisRequest(FixturePaths.GetFixtureSolutionPath(), [], [], true, true, true, true, true));

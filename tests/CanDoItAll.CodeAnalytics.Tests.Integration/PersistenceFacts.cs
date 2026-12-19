@@ -6,7 +6,7 @@ namespace CanDoItAll.CodeAnalytics.Tests.Integration;
 public sealed class PersistenceFacts {
     [Fact]
     public async Task Persistence_snapshot_contains_er_ready_facts() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         var service = ApplicationServiceFactory.Create(output.Path);
 

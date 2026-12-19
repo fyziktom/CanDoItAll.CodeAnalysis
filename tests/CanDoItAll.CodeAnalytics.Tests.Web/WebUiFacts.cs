@@ -17,7 +17,7 @@ public sealed partial class WebUiFacts {
 
     [Fact]
     public async Task Home_route_renders_workspace_picker_controls() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         using var factory = new CodeAnalyticsWebFactory(output.Path, FixturePaths.GetFixtureSolutionPath());
         using var client = factory.CreateClient();
@@ -33,7 +33,7 @@ public sealed partial class WebUiFacts {
 
     [Fact]
     public async Task Dashboard_route_renders_after_analysis() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         using var factory = new CodeAnalyticsWebFactory(output.Path, FixturePaths.GetFixtureSolutionPath());
         using var client = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
@@ -48,7 +48,7 @@ public sealed partial class WebUiFacts {
 
     [Fact]
     public async Task Project_path_analysis_renders_project_dashboard() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         using var factory = new CodeAnalyticsWebFactory(output.Path, FixturePaths.GetFixtureProjectPath("Fixture.Shop.Infrastructure"));
         using var client = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
@@ -63,7 +63,7 @@ public sealed partial class WebUiFacts {
 
     [Fact]
     public async Task Drilldown_routes_render_after_analysis() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         using var factory = new CodeAnalyticsWebFactory(output.Path, FixturePaths.GetFixtureSolutionPath());
         using var client = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
@@ -90,7 +90,7 @@ public sealed partial class WebUiFacts {
 
     [Fact]
     public async Task Export_route_serves_generated_summary() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         using var factory = new CodeAnalyticsWebFactory(output.Path, FixturePaths.GetFixtureSolutionPath());
         using var client = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
@@ -109,7 +109,7 @@ public sealed partial class WebUiFacts {
 
     [Fact]
     public async Task Focused_context_route_renders_after_analysis() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         using var factory = new CodeAnalyticsWebFactory(output.Path, FixturePaths.GetFixtureSolutionPath());
         using var client = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
@@ -129,7 +129,7 @@ public sealed partial class WebUiFacts {
 
     [Fact]
     public async Task Focused_context_lab_route_renders_grouped_file_excerpts() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         using var factory = new CodeAnalyticsWebFactory(output.Path, FixturePaths.GetFixtureSolutionPath());
         using var client = factory.CreateClient();
@@ -153,7 +153,7 @@ public sealed partial class WebUiFacts {
 
     [Fact]
     public async Task Focused_context_lab_route_renders_outline_mode_without_code_excerpts() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         using var factory = new CodeAnalyticsWebFactory(output.Path, FixturePaths.GetFixtureSolutionPath());
         using var client = factory.CreateClient();
@@ -168,7 +168,7 @@ public sealed partial class WebUiFacts {
 
     [Fact]
     public async Task Symbol_explorer_route_renders_selected_symbol_details() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         using var factory = new CodeAnalyticsWebFactory(output.Path, FixturePaths.GetFixtureSolutionPath());
         using var client = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });

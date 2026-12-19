@@ -3,8 +3,7 @@ using System.Diagnostics;
 namespace CanDoItAll.CodeAnalytics.Tests.Support;
 
 public static class TestImpactFixtureHost {
-    private static readonly Lock SyncLock = new();
-    private static bool _isPrepared;
+    private static readonly Lazy<Task> Preparation = new(PrepareAsync);
 
     public static string GetFixtureRoot() {
         return Path.Combine(
@@ -42,20 +41,15 @@ public static class TestImpactFixtureHost {
             "SemanticRelationships.cs");
     }
 
-    public static void EnsurePrepared() {
-        lock (SyncLock) {
-            if (_isPrepared) {
-                return;
-            }
+    public static Task EnsurePreparedAsync() => Preparation.Value;
 
-            Restore(GetUnitSolutionPath());
-            Restore(GetIntegrationSolutionPath());
-            Restore(GetHazardSolutionPath());
-            _isPrepared = true;
-        }
+    private static async Task PrepareAsync() {
+        await RestoreAsync(GetUnitSolutionPath()).ConfigureAwait(false);
+        await RestoreAsync(GetIntegrationSolutionPath()).ConfigureAwait(false);
+        await RestoreAsync(GetHazardSolutionPath()).ConfigureAwait(false);
     }
 
-    private static void Restore(string solutionPath) {
+    private static Task RestoreAsync(string solutionPath) {
         var nugetConfigPath = Path.Combine(
             RepositoryRootLocator.FindRepositoryRoot(),
             "NuGet.config");
@@ -81,6 +75,6 @@ public static class TestImpactFixtureHost {
         };
         startInfo.Environment["APPDATA"] = isolatedAppDataPath;
 
-        FixtureSolutionHost.Restore(startInfo);
+        return FixtureSolutionHost.RestoreAsync(startInfo);
     }
 }

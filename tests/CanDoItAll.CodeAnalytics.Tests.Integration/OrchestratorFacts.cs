@@ -6,7 +6,7 @@ namespace CanDoItAll.CodeAnalytics.Tests.Integration;
 public sealed class OrchestratorFacts {
     [Fact]
     public async Task Orchestrator_reuses_cached_snapshots_and_updates_recent_history() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         var service = ApplicationServiceFactory.Create(output.Path);
         var command = new BuildArchitectureSnapshotCommand(FixturePaths.GetFixtureSolutionPath());

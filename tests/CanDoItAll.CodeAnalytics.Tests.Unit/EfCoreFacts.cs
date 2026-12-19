@@ -8,7 +8,7 @@ namespace CanDoItAll.CodeAnalytics.Tests.Unit;
 public sealed class EfCoreFacts {
     [Fact]
     public async Task EfCore_collects_entities_and_reports_partially_supported_patterns() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         var service = ApplicationServiceFactory.Create(output.Path);
 
@@ -21,7 +21,7 @@ public sealed class EfCoreFacts {
 
     [Fact]
     public async Task EfCore_collects_store_objects_contexts_and_relationships_without_runtime_query_claims() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         var service = ApplicationServiceFactory.Create(output.Path);
 
@@ -56,7 +56,7 @@ public sealed class EfCoreFacts {
 
     [Fact]
     public async Task EfCore_persistence_view_filters_metadata_without_query_tuning_advice() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         var service = ApplicationServiceFactory.Create(output.Path);
 

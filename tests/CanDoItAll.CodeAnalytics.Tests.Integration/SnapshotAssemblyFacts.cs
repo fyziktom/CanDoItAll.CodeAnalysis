@@ -6,7 +6,7 @@ namespace CanDoItAll.CodeAnalytics.Tests.Integration;
 public sealed class SnapshotAssemblyFacts {
     [Fact]
     public async Task SnapshotAssembly_writes_snapshot_and_export_files() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         var service = ApplicationServiceFactory.Create(output.Path);
 

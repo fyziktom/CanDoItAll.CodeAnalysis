@@ -6,7 +6,7 @@ namespace CanDoItAll.CodeAnalytics.Tests.Integration;
 public sealed class FindingsFacts {
     [Fact]
     public async Task Findings_include_layering_and_collector_uncertainty() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         var service = ApplicationServiceFactory.Create(output.Path);
 

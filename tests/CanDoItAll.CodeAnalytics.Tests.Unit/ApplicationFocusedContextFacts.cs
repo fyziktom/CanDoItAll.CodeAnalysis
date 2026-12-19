@@ -14,7 +14,7 @@ namespace CanDoItAll.CodeAnalytics.Tests.Unit;
 public sealed partial class ApplicationFacts {
     [Fact]
     public async Task Application_returns_focused_context_for_a_service_seed() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         var service = ApplicationServiceFactory.Create(output.Path);
 
@@ -33,7 +33,7 @@ public sealed partial class ApplicationFacts {
 
     [Fact]
     public async Task Application_maps_behavior_intent_to_trouble_path_for_focused_context() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         var service = ApplicationServiceFactory.Create(output.Path);
 
@@ -55,7 +55,7 @@ public sealed partial class ApplicationFacts {
 
     [Fact]
     public async Task Application_resolves_focused_context_from_prompt_text_and_returns_file_excerpts() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         var service = ApplicationServiceFactory.Create(output.Path);
 
@@ -164,7 +164,7 @@ public sealed partial class ApplicationFacts {
 
     [Fact]
     public async Task Application_prefers_behavioral_seed_members_for_type_name_queries() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         var service = ApplicationServiceFactory.Create(output.Path);
 
@@ -308,7 +308,7 @@ public sealed partial class ApplicationFacts {
 
     [Fact]
     public async Task Application_returns_structured_selection_reasons_for_members_and_files() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         var service = ApplicationServiceFactory.Create(output.Path);
 

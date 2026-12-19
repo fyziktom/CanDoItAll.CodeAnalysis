@@ -6,7 +6,7 @@ namespace CanDoItAll.CodeAnalytics.Tests.Unit;
 public sealed class ServiceRegistrationFacts {
     [Fact]
     public async Task ServiceRegistration_captures_conventional_and_factory_patterns() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         var service = ApplicationServiceFactory.Create(output.Path);
 

@@ -1,49 +1,29 @@
 using System.Diagnostics;
-using System.Text;
 
 namespace CanDoItAll.CodeAnalytics.Tests.Support;
 
 public static class FixtureSolutionHost {
-    private static readonly Lock SyncLock = new();
-    private static bool _isPrepared;
+    private static readonly Lazy<Task> Preparation = new(() => RestoreAsync(new ProcessStartInfo {
+        FileName = "dotnet",
+        ArgumentList = { "restore", FixturePaths.GetFixtureSolutionPath() },
+        RedirectStandardError = true,
+        RedirectStandardOutput = true,
+        UseShellExecute = false,
+        CreateNoWindow = true,
+    }));
 
-    public static void EnsurePrepared() {
-        lock (SyncLock) {
-            if (_isPrepared) {
-                return;
-            }
+    public static Task EnsurePreparedAsync() => Preparation.Value;
 
-            var solutionPath = FixturePaths.GetFixtureSolutionPath();
-            var startInfo = new ProcessStartInfo {
-                FileName = "dotnet",
-                ArgumentList = { "restore", solutionPath },
-                RedirectStandardError = true,
-                RedirectStandardOutput = true,
-                UseShellExecute = false,
-                CreateNoWindow = true,
-            };
-
-            Restore(startInfo);
-            _isPrepared = true;
-        }
-    }
-
-    internal static void Restore(ProcessStartInfo startInfo) {
-        using var process = new Process { StartInfo = startInfo };
-        var output = new StringBuilder();
-        var errors = new StringBuilder();
-        process.OutputDataReceived += (_, args) => output.AppendLine(args.Data);
-        process.ErrorDataReceived += (_, args) => errors.AppendLine(args.Data);
-        if (!process.Start()) {
-            throw new InvalidOperationException("Could not start dotnet restore for the fixture solution.");
-        }
-
-        process.BeginOutputReadLine();
-        process.BeginErrorReadLine();
-        process.WaitForExit();
+    internal static async Task RestoreAsync(ProcessStartInfo startInfo) {
+        using var process = Process.Start(startInfo)
+            ?? throw new InvalidOperationException("Could not start dotnet restore for the fixture solution.");
+        var output = process.StandardOutput.ReadToEndAsync();
+        var errors = process.StandardError.ReadToEndAsync();
+        await process.WaitForExitAsync().ConfigureAwait(false);
+        var logs = await Task.WhenAll(output, errors).ConfigureAwait(false);
         if (process.ExitCode != 0) {
             throw new InvalidOperationException(
-                $"Fixture restore exited with code {process.ExitCode}.{Environment.NewLine}{output}{errors}");
+                $"Fixture restore exited with code {process.ExitCode}.{Environment.NewLine}{string.Join(Environment.NewLine, logs)}");
         }
     }
 }

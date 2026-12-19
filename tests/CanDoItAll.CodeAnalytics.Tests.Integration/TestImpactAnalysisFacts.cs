@@ -13,7 +13,7 @@ namespace CanDoItAll.CodeAnalytics.Tests.Integration;
 public sealed class TestImpactAnalysisFacts {
     [Fact]
     public async Task Live_analysis_unions_tests_from_separate_test_solutions() {
-        TestImpactFixtureHost.EnsurePrepared();
+        await TestImpactFixtureHost.EnsurePreparedAsync();
         var service = new TestImpactAnalysisService(
             new MsBuildWorkspaceLoader(
                 new AnalysisRequestNormalizer(),
@@ -57,7 +57,7 @@ public sealed class TestImpactAnalysisFacts {
 
     [Fact]
     public async Task Live_analysis_resolves_initializers_activation_constructor_initializer_and_indexer_operations() {
-        TestImpactFixtureHost.EnsurePrepared();
+        await TestImpactFixtureHost.EnsurePreparedAsync();
         var sourcePath = TestImpactFixtureHost.GetSemanticRelationshipsSourcePath();
         var lines = File.ReadAllLines(sourcePath);
         var service = new TestImpactAnalysisService(
@@ -135,7 +135,7 @@ public sealed class TestImpactAnalysisFacts {
 
     [Fact]
     public async Task Live_analysis_promotes_detected_dynamic_dispatch_to_explicit_suite_fallback() {
-        TestImpactFixtureHost.EnsurePrepared();
+        await TestImpactFixtureHost.EnsurePreparedAsync();
         var service = new TestImpactAnalysisService(
             new MsBuildWorkspaceLoader(
                 new AnalysisRequestNormalizer(),

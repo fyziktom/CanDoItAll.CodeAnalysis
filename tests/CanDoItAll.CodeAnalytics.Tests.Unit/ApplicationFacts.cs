@@ -15,7 +15,7 @@ namespace CanDoItAll.CodeAnalytics.Tests.Unit;
 public sealed partial class ApplicationFacts {
     [Fact]
     public async Task Application_builds_and_queries_a_fixture_snapshot() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         var service = ApplicationServiceFactory.Create(output.Path);
 
@@ -33,7 +33,7 @@ public sealed partial class ApplicationFacts {
 
     [Fact]
     public async Task Application_builds_a_project_scoped_snapshot_from_a_csproj_path() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         var service = ApplicationServiceFactory.Create(output.Path);
 
@@ -52,7 +52,7 @@ public sealed partial class ApplicationFacts {
 
     [Fact]
     public async Task Application_filters_types_by_project_and_can_expand_methods() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         var service = ApplicationServiceFactory.Create(output.Path);
 
@@ -76,7 +76,7 @@ public sealed partial class ApplicationFacts {
 
     [Fact]
     public async Task Application_returns_solution_inventory_with_direct_and_reverse_project_references() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         var service = ApplicationServiceFactory.Create(output.Path);
 
@@ -104,7 +104,7 @@ public sealed partial class ApplicationFacts {
 
     [Fact]
     public async Task Application_returns_project_inventory_with_documents() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         var service = ApplicationServiceFactory.Create(output.Path);
 
@@ -164,7 +164,7 @@ public sealed partial class ApplicationFacts {
 
     [Fact]
     public async Task Application_returns_document_source_for_snapshot_document_path() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         var service = ApplicationServiceFactory.Create(output.Path);
 
@@ -183,7 +183,7 @@ public sealed partial class ApplicationFacts {
 
     [Fact]
     public async Task Application_returns_document_symbols_for_snapshot_document_path() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         var service = ApplicationServiceFactory.Create(output.Path);
 

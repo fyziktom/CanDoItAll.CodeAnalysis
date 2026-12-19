@@ -9,7 +9,7 @@ namespace CanDoItAll.CodeAnalytics.Tests.Integration;
 public sealed class WorkspaceFacts {
     [Fact]
     public async Task Workspace_loads_the_fixture_solution() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         var loader = new MsBuildWorkspaceLoader(new AnalysisRequestNormalizer(), new ProjectFileInventoryReader());
 
         using var result = await loader.LoadAsync(
@@ -22,7 +22,7 @@ public sealed class WorkspaceFacts {
 
     [Fact]
     public async Task Workspace_loads_a_fixture_project_and_applies_project_scope() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         var loader = new MsBuildWorkspaceLoader(new AnalysisRequestNormalizer(), new ProjectFileInventoryReader());
 
         using var result = await loader.LoadAsync(

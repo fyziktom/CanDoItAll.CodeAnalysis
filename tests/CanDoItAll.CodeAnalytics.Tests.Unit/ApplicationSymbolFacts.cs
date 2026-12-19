@@ -10,7 +10,7 @@ namespace CanDoItAll.CodeAnalytics.Tests.Unit;
 public sealed partial class ApplicationFacts {
     [Fact]
     public async Task Application_searches_symbols_by_exact_type_name() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         var service = ApplicationServiceFactory.Create(output.Path);
 
@@ -30,7 +30,7 @@ public sealed partial class ApplicationFacts {
 
     [Fact]
     public async Task Application_returns_symbol_definition_for_a_member_target() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         var service = ApplicationServiceFactory.Create(output.Path);
 
@@ -57,7 +57,7 @@ public sealed partial class ApplicationFacts {
 
     [Fact]
     public async Task Application_lists_symbol_members_for_a_type() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         var service = ApplicationServiceFactory.Create(output.Path);
 
@@ -73,7 +73,7 @@ public sealed partial class ApplicationFacts {
 
     [Fact]
     public async Task Application_lists_symbol_implementations_for_a_contract() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         var service = ApplicationServiceFactory.Create(output.Path);
 
@@ -91,7 +91,7 @@ public sealed partial class ApplicationFacts {
 
     [Fact]
     public async Task Application_returns_symbol_references_for_member_invocations() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         var service = ApplicationServiceFactory.Create(output.Path);
 
@@ -122,7 +122,7 @@ public sealed partial class ApplicationFacts {
 
     [Fact]
     public async Task Application_returns_symbol_references_for_type_dependencies() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         var service = ApplicationServiceFactory.Create(output.Path);
 

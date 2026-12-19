@@ -6,7 +6,7 @@ namespace CanDoItAll.CodeAnalytics.Tests.Integration;
 public sealed class DiRegistrationFacts {
     [Fact]
     public async Task DiRegistration_snapshot_contains_service_lifetimes_and_factory_diagnostics() {
-        FixtureSolutionHost.EnsurePrepared();
+        await FixtureSolutionHost.EnsurePreparedAsync();
         using var output = new TemporaryDirectoryScope();
         var service = ApplicationServiceFactory.Create(output.Path);
 
