@@ -129,14 +129,14 @@ public static class FocusedContextHelperSnapshotFactory {
         var solution = new SolutionFact("FocusedContext.Helpers", solutionPath, 8, documents.Count);
         var projects = new[]
         {
-            new ProjectFact("proj-contracts", "Test.Helpers", "src/Test.Helpers/Test.Helpers.csproj", ["net10.0"], [], [], 1),
-            new ProjectFact("proj-infra", "Test.Infrastructure.Time", "src/Test.Infrastructure.Time/Test.Infrastructure.Time.csproj", ["net10.0"], ["proj-contracts"], [], 1),
-            new ProjectFact("proj-orders", "Test.Orders", "src/Test.Orders/Test.Orders.csproj", ["net10.0"], ["proj-contracts"], [], 2),
-            new ProjectFact("proj-reminders", "Test.Reminders", "src/Test.Reminders/Test.Reminders.csproj", ["net10.0"], ["proj-contracts"], [], 2),
-            new ProjectFact("proj-dashboard", "Test.Dashboard", "src/Test.Dashboard/Test.Dashboard.csproj", ["net10.0"], ["proj-contracts"], [], 1),
-            new ProjectFact("proj-reports", "Test.Reports", "src/Test.Reports/Test.Reports.csproj", ["net10.0"], ["proj-contracts"], [], 1),
-            new ProjectFact("proj-automation", "Test.Automation", "src/Test.Automation/Test.Automation.csproj", ["net10.0"], ["proj-contracts"], [], 1),
-            new ProjectFact("proj-app", "Test.App", "src/Test.App/Test.App.csproj", ["net10.0"], ["proj-contracts", "proj-infra"], [], 1),
+            new ProjectFact("proj-contracts", "Test.Helpers", "src/Test.Helpers/Test.Helpers.csproj", ["net11.0"], [], [], 1),
+            new ProjectFact("proj-infra", "Test.Infrastructure.Time", "src/Test.Infrastructure.Time/Test.Infrastructure.Time.csproj", ["net11.0"], ["proj-contracts"], [], 1),
+            new ProjectFact("proj-orders", "Test.Orders", "src/Test.Orders/Test.Orders.csproj", ["net11.0"], ["proj-contracts"], [], 2),
+            new ProjectFact("proj-reminders", "Test.Reminders", "src/Test.Reminders/Test.Reminders.csproj", ["net11.0"], ["proj-contracts"], [], 2),
+            new ProjectFact("proj-dashboard", "Test.Dashboard", "src/Test.Dashboard/Test.Dashboard.csproj", ["net11.0"], ["proj-contracts"], [], 1),
+            new ProjectFact("proj-reports", "Test.Reports", "src/Test.Reports/Test.Reports.csproj", ["net11.0"], ["proj-contracts"], [], 1),
+            new ProjectFact("proj-automation", "Test.Automation", "src/Test.Automation/Test.Automation.csproj", ["net11.0"], ["proj-contracts"], [], 1),
+            new ProjectFact("proj-app", "Test.App", "src/Test.App/Test.App.csproj", ["net11.0"], ["proj-contracts", "proj-infra"], [], 1),
         };
         var modules = new[]
         {

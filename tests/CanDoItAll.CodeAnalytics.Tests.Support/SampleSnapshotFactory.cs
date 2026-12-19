@@ -21,8 +21,8 @@ public static class SampleSnapshotFactory {
         var solution = new SolutionFact("Fixture.Shop", request.SolutionPath, 2, 3);
         var projects = new[]
         {
-            new ProjectFact("proj-app", "Fixture.Shop.Application", "src/Fixture.Shop.Application/Fixture.Shop.Application.csproj", ["net10.0"], ["proj-infra"], [], 2),
-            new ProjectFact("proj-infra", "Fixture.Shop.Infrastructure", "src/Fixture.Shop.Infrastructure/Fixture.Shop.Infrastructure.csproj", ["net10.0"], [], ["Microsoft.EntityFrameworkCore"], 1),
+            new ProjectFact("proj-app", "Fixture.Shop.Application", "src/Fixture.Shop.Application/Fixture.Shop.Application.csproj", ["net11.0"], ["proj-infra"], [], 2),
+            new ProjectFact("proj-infra", "Fixture.Shop.Infrastructure", "src/Fixture.Shop.Infrastructure/Fixture.Shop.Infrastructure.csproj", ["net11.0"], [], ["Microsoft.EntityFrameworkCore"], 1),
         };
         var documents = new[]
         {

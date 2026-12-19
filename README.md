@@ -3,10 +3,10 @@
 [![CI](https://github.com/fyziktom/CanDoItAll.CodeAnalysis/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/fyziktom/CanDoItAll.CodeAnalysis/actions/workflows/ci.yml)
 [![Application version](https://img.shields.io/nuget/v/CanDoItAll.CodeAnalytics.Application.svg?logo=nuget&label=Application)](https://www.nuget.org/packages/CanDoItAll.CodeAnalytics.Application)
 [![Application downloads](https://img.shields.io/nuget/dt/CanDoItAll.CodeAnalytics.Application.svg?logo=nuget&label=Application%20downloads)](https://www.nuget.org/packages/CanDoItAll.CodeAnalytics.Application)
-[![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/download/dotnet/10.0)
+[![.NET 11](https://img.shields.io/badge/.NET-11.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/download/dotnet/11.0)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-`CanDoItAll.CodeAnalysis` is a .NET 10 code-analysis engine plus a desktop-large
+`CanDoItAll.CodeAnalysis` is a .NET 11 code-analysis engine plus a desktop-large
 sandbox. It loads C# solutions with Roslyn/MSBuild, builds deterministic architecture
 snapshots, derives dependency/service/symbol/persistence facts, renders Markdown and
 Mermaid exports, selects impacted tests from actual code changes across one or more test

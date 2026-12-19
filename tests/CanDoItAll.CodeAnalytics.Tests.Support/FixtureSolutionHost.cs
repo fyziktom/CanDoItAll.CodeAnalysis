@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Text;
 
 namespace CanDoItAll.CodeAnalytics.Tests.Support;
 
@@ -15,26 +16,34 @@ public static class FixtureSolutionHost {
             var solutionPath = FixturePaths.GetFixtureSolutionPath();
             var startInfo = new ProcessStartInfo {
                 FileName = "dotnet",
-                Arguments = $"restore \"{solutionPath}\"",
+                ArgumentList = { "restore", solutionPath },
                 RedirectStandardError = true,
                 RedirectStandardOutput = true,
                 UseShellExecute = false,
                 CreateNoWindow = true,
             };
 
-            using var process = Process.Start(startInfo)
-                ?? throw new InvalidOperationException("Could not start dotnet restore for the fixture solution.");
-            var outputTask = process.StandardOutput.ReadToEndAsync();
-            var errorTask = process.StandardError.ReadToEndAsync();
-            process.WaitForExit();
-            Task.WaitAll(outputTask, errorTask);
-
-            if (process.ExitCode != 0) {
-                throw new InvalidOperationException(
-                    $"Fixture restore failed.{Environment.NewLine}{outputTask.Result}{Environment.NewLine}{errorTask.Result}");
-            }
-
+            Restore(startInfo);
             _isPrepared = true;
+        }
+    }
+
+    internal static void Restore(ProcessStartInfo startInfo) {
+        using var process = new Process { StartInfo = startInfo };
+        var output = new StringBuilder();
+        var errors = new StringBuilder();
+        process.OutputDataReceived += (_, args) => output.AppendLine(args.Data);
+        process.ErrorDataReceived += (_, args) => errors.AppendLine(args.Data);
+        if (!process.Start()) {
+            throw new InvalidOperationException("Could not start dotnet restore for the fixture solution.");
+        }
+
+        process.BeginOutputReadLine();
+        process.BeginErrorReadLine();
+        process.WaitForExit();
+        if (process.ExitCode != 0) {
+            throw new InvalidOperationException(
+                $"Fixture restore exited with code {process.ExitCode}.{Environment.NewLine}{output}{errors}");
         }
     }
 }

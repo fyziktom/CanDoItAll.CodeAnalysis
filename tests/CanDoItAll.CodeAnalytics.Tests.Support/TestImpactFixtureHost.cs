@@ -81,16 +81,6 @@ public static class TestImpactFixtureHost {
         };
         startInfo.Environment["APPDATA"] = isolatedAppDataPath;
 
-        using var process = Process.Start(startInfo)
-            ?? throw new InvalidOperationException("Could not start dotnet restore for the test-impact fixture.");
-        var outputTask = process.StandardOutput.ReadToEndAsync();
-        var errorTask = process.StandardError.ReadToEndAsync();
-        process.WaitForExit();
-        Task.WaitAll(outputTask, errorTask);
-
-        if (process.ExitCode != 0) {
-            throw new InvalidOperationException(
-                $"Test-impact fixture restore failed.{Environment.NewLine}{outputTask.Result}{Environment.NewLine}{errorTask.Result}");
-        }
+        FixtureSolutionHost.Restore(startInfo);
     }
 }

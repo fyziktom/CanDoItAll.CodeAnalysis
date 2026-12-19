@@ -1,4 +1,4 @@
-# CanDoItAll CodeAnalytics for .NET 10
+# CanDoItAll CodeAnalytics for .NET 11
 
 Inspect C# solutions and projects with Roslyn and MSBuild. The engine builds architecture
 snapshots with project dependencies, service registrations, symbols and EF Core model

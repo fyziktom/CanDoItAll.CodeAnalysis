@@ -26,7 +26,7 @@
         "name": "Fixture.Shop.Application",
         "path": "src/Fixture.Shop.Application/Fixture.Shop.Application.csproj",
         "targetFrameworks": [
-          "net10.0"
+          "net11.0"
         ],
         "projectReferences": [
           "proj-infra"
@@ -39,7 +39,7 @@
         "name": "Fixture.Shop.Infrastructure",
         "path": "src/Fixture.Shop.Infrastructure/Fixture.Shop.Infrastructure.csproj",
         "targetFrameworks": [
-          "net10.0"
+          "net11.0"
         ],
         "projectReferences": [],
         "packageReferences": [

@@ -255,11 +255,11 @@ public sealed partial class ApplicationFacts {
         var original = SampleSnapshotFactory.Create();
         var projects = new[]
         {
-            new ProjectFact("proj-app", "Fixture.Shop.Application", "src/Fixture.Shop.Application/Fixture.Shop.Application.csproj", ["net10.0"], ["proj-infra"], [], 2),
-            new ProjectFact("proj-infra", "Fixture.Shop.Infrastructure", "src/Fixture.Shop.Infrastructure/Fixture.Shop.Infrastructure.csproj", ["net10.0"], [], ["Microsoft.EntityFrameworkCore"], 1),
-            new ProjectFact("proj-web", "Fixture.Shop.Web", "src/Fixture.Shop.Web/Fixture.Shop.Web.csproj", ["net10.0"], ["proj-app"], [], 1),
-            new ProjectFact("proj-tests", "Fixture.Shop.Application.Tests", "tests/Fixture.Shop.Application.Tests/Fixture.Shop.Application.Tests.csproj", ["net10.0"], ["proj-app"], ["Microsoft.NET.Test.Sdk"], 1),
-            new ProjectFact("proj-bench", "Fixture.Shop.Application.Benchmarks", "benchmarks/Fixture.Shop.Application.Benchmarks/Fixture.Shop.Application.Benchmarks.csproj", ["net10.0"], ["proj-app"], ["BenchmarkDotNet"], 1),
+            new ProjectFact("proj-app", "Fixture.Shop.Application", "src/Fixture.Shop.Application/Fixture.Shop.Application.csproj", ["net11.0"], ["proj-infra"], [], 2),
+            new ProjectFact("proj-infra", "Fixture.Shop.Infrastructure", "src/Fixture.Shop.Infrastructure/Fixture.Shop.Infrastructure.csproj", ["net11.0"], [], ["Microsoft.EntityFrameworkCore"], 1),
+            new ProjectFact("proj-web", "Fixture.Shop.Web", "src/Fixture.Shop.Web/Fixture.Shop.Web.csproj", ["net11.0"], ["proj-app"], [], 1),
+            new ProjectFact("proj-tests", "Fixture.Shop.Application.Tests", "tests/Fixture.Shop.Application.Tests/Fixture.Shop.Application.Tests.csproj", ["net11.0"], ["proj-app"], ["Microsoft.NET.Test.Sdk"], 1),
+            new ProjectFact("proj-bench", "Fixture.Shop.Application.Benchmarks", "benchmarks/Fixture.Shop.Application.Benchmarks/Fixture.Shop.Application.Benchmarks.csproj", ["net11.0"], ["proj-app"], ["BenchmarkDotNet"], 1),
         };
 
         return original with {
