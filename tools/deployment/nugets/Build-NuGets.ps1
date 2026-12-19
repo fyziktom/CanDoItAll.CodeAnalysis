@@ -287,6 +287,8 @@ if (-not $NoBuild) {
                 $Configuration,
                 '--no-restore',
                 '-warnaserror'
+                # Components owns its interop warnings. Directory.Build.props enforces BL0016 in our projects.
+                '-warnNotAsError:BL0016'
             ) + $msbuildProperties
         ) `
         -FailureMessage 'dotnet build failed.'

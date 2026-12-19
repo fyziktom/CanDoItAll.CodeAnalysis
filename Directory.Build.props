@@ -5,6 +5,7 @@
     <ShouldUnsetParentConfigurationAndPlatform>false</ShouldUnsetParentConfigurationAndPlatform>
     <Deterministic>true</Deterministic>
     <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+    <WarningsAsErrors>$(WarningsAsErrors);BL0016</WarningsAsErrors>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
     <Authors>CanDoItAll contributors</Authors>
     <Company>CanDoItAll</Company>
