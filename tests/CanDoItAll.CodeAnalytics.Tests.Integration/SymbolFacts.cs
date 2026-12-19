@@ -8,6 +8,7 @@ using CanDoItAll.CodeAnalytics.Workspace.Normalization;
 
 namespace CanDoItAll.CodeAnalytics.Tests.Integration;
 
+[Collection(nameof(FixtureSolutionHost))]
 public sealed class SymbolFacts {
     [Fact]
     public async Task Symbol_collector_reads_types_members_and_xml_summaries() {

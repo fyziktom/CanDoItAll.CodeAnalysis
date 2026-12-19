@@ -3,6 +3,7 @@ using CanDoItAll.CodeAnalytics.Tests.Support;
 
 namespace CanDoItAll.CodeAnalytics.Tests.Integration;
 
+[Collection(nameof(FixtureSolutionHost))]
 public sealed class OrchestratorFacts {
     [Fact]
     public async Task Orchestrator_reuses_cached_snapshots_and_updates_recent_history() {

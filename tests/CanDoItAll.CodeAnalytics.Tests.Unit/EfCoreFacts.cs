@@ -5,6 +5,7 @@ using CanDoItAll.CodeAnalytics.Tests.Support;
 
 namespace CanDoItAll.CodeAnalytics.Tests.Unit;
 
+[Collection(nameof(FixtureSolutionHost))]
 public sealed class EfCoreFacts {
     [Fact]
     public async Task EfCore_collects_entities_and_reports_partially_supported_patterns() {

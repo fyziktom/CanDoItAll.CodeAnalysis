@@ -6,6 +6,7 @@ using CanDoItAll.CodeAnalytics.Workspace.Normalization;
 
 namespace CanDoItAll.CodeAnalytics.Tests.Integration;
 
+[Collection(nameof(FixtureSolutionHost))]
 public sealed class SolutionInventoryFacts {
     [Fact]
     public async Task Cancelled_workspace_load_propagates_cancellation() {

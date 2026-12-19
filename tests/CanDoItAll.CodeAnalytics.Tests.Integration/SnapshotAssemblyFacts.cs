@@ -3,6 +3,7 @@ using CanDoItAll.CodeAnalytics.Tests.Support;
 
 namespace CanDoItAll.CodeAnalytics.Tests.Integration;
 
+[Collection(nameof(FixtureSolutionHost))]
 public sealed class SnapshotAssemblyFacts {
     [Fact]
     public async Task SnapshotAssembly_writes_snapshot_and_export_files() {

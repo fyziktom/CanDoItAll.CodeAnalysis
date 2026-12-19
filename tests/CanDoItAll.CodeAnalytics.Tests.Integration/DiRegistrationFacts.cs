@@ -3,6 +3,7 @@ using CanDoItAll.CodeAnalytics.Tests.Support;
 
 namespace CanDoItAll.CodeAnalytics.Tests.Integration;
 
+[Collection(nameof(FixtureSolutionHost))]
 public sealed class DiRegistrationFacts {
     [Fact]
     public async Task DiRegistration_snapshot_contains_service_lifetimes_and_factory_diagnostics() {

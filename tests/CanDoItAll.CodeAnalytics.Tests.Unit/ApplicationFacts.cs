@@ -12,6 +12,7 @@ using CanDoItAll.CodeAnalytics.Tests.Support;
 
 namespace CanDoItAll.CodeAnalytics.Tests.Unit;
 
+[Collection(nameof(FixtureSolutionHost))]
 public sealed partial class ApplicationFacts {
     [Fact]
     public async Task Application_builds_and_queries_a_fixture_snapshot() {

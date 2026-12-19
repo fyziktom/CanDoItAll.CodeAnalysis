@@ -6,6 +6,7 @@ using CanDoItAll.CodeAnalytics.Workspace.Normalization;
 
 namespace CanDoItAll.CodeAnalytics.Tests.Integration;
 
+[Collection(nameof(FixtureSolutionHost))]
 public sealed class WorkspaceFacts {
     [Fact]
     public async Task Workspace_loads_the_fixture_solution() {

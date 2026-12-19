@@ -3,6 +3,7 @@ using CanDoItAll.CodeAnalytics.Tests.Support;
 
 namespace CanDoItAll.CodeAnalytics.Tests.Unit;
 
+[Collection(nameof(FixtureSolutionHost))]
 public sealed class ServiceRegistrationFacts {
     [Fact]
     public async Task ServiceRegistration_captures_conventional_and_factory_patterns() {

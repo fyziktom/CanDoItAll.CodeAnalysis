@@ -9,6 +9,7 @@ using CanDoItAll.CodeAnalytics.Workspace.Normalization;
 
 namespace CanDoItAll.CodeAnalytics.Tests.Integration;
 
+[Collection(nameof(FixtureSolutionHost))]
 public sealed class ModuleViewFacts {
     [Fact]
     public async Task ModuleView_captures_module_dependencies() {

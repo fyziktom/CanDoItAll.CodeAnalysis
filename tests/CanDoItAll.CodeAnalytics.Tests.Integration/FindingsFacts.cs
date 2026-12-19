@@ -3,6 +3,7 @@ using CanDoItAll.CodeAnalytics.Tests.Support;
 
 namespace CanDoItAll.CodeAnalytics.Tests.Integration;
 
+[Collection(nameof(FixtureSolutionHost))]
 public sealed class FindingsFacts {
     [Fact]
     public async Task Findings_include_layering_and_collector_uncertainty() {

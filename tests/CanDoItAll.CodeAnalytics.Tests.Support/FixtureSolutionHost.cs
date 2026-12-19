@@ -15,6 +15,7 @@ public static class FixtureSolutionHost {
     public static Task EnsurePreparedAsync() => Preparation.Value;
 
     internal static async Task RestoreAsync(ProcessStartInfo startInfo) {
+        startInfo.ArgumentList.Add("--disable-build-servers");
         using var process = Process.Start(startInfo)
             ?? throw new InvalidOperationException("Could not start dotnet restore for the fixture solution.");
         var output = process.StandardOutput.ReadToEndAsync();
